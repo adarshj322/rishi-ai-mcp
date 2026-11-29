@@ -8,13 +8,17 @@ readings and public resources only. It is a diagnostic, not a substitute for the
 ## What it runs
 
 - **A1 — deterministic chart-fact checks.** Extract chart-fact claims from each reading and
-  recompute them against the engine. A contradiction fails the reading. The checker covers
-  degrees, dates, signs and houses; D10/D9 and transit claims are scoped when labelled, and
-  relative houses ("from Moon") are skipped. Aspects, yogas and dignities are not checked.
+  recompute them against the engine. A contradiction fails the reading. With the zero-human
+  prompt, the reading must end with a `CLAIMS` JSON block; A1 checks each structured claim,
+  including varga and transit scope. The checker covers degrees, dates, signs and houses;
+  D10/D9 and transit claims are scoped when labelled, and relative houses ("from Moon") are
+  skipped. Aspects, yogas and dignities are not checked. Old readings without a block fall
+  back to the regex checker.
 - **A2 — chart-swap.** Generate a reading from the real chart and one from a shifted decoy chart
   (12 hours and 15 days, transit date included). If the two readings make the same chart claims,
-  the pipeline is not reading the chart. A2 fails on identical texts and reads as "not exercised"
-  when either side asserts no numeric, sign or house claim.
+  the pipeline is not reading the chart. With structured claims, A2 compares the two claim sets
+  directly; it fails on identical texts and reads as "not exercised" when either side asserts no
+  claim.
 - **A4 — multi-model judge consistency.** Repeat a clause-level judge across three model families
   and K trials. Report agreement and judge errors. This is **consistency**, not quality, and never
   a validity claim.
