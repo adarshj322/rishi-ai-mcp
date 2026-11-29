@@ -293,8 +293,8 @@ def write_report(payload, outdir):
         "",
         "## Per item",
         "",
-        "| Item | A1 | Claims | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Item | Block | A1 | Claims | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for result in payload.get("items", []):
         a1 = result.get("a1", {})
@@ -312,7 +312,8 @@ def write_report(payload, outdir):
         a4_agreement = "not run" if a4 is None else format(a4.get("pairwise_agreement", 0), ".2f")
         a4_clauses = "not run" if a4 is None else format(a4.get("clause_agreement", 0), ".2f")
         lines.append(
-            f"| {result.get('id', '?')} | {a1_status} | {a1.get('claims_checked', 0)} | {fab} "
+            f"| {result.get('id', '?')} | {a1.get('claims_status', '—')} | {a1_status} "
+            f"| {a1.get('claims_checked', 0)} | {fab} "
             f"| {a2_status} "
             f"| {a2.get('claim_overlap', 0):.2f} "
             f"| {a4_agreement} | {a4_clauses} |"
@@ -340,6 +341,8 @@ def write_report(payload, outdir):
             "claim; otherwise it reads as not exercised, not chart-blind.",
             "- A2 shifts birth time by 12 hours and date by 15 days so sign claims diverge.",
             "- A2 shows chart sensitivity, not chart truth.",
+            "- A missing or malformed claims block is an A1 failure when the "
+            "zero-human prompt is used.",
             "- A4 measures agreement among judges. A panel can agree on the same wrong verdict.",
             "- Nothing here measures reading quality or correspondence to the person.",
         ]
@@ -389,7 +392,7 @@ def main(argv=None):
     if args.limit:
         items = items[: args.limit]
     ledger = load_ledger(protocol="v2")
-    doctrine = load_prompt("doctrine_system.md")
+    doctrine = load_prompt("zero_human_doctrine.md")
     client = ChatClient(transport=args.transport)
     arm_model = args.arm_model or {
         "openrouter": "deepseek/deepseek-v4.1-flash",
@@ -408,6 +411,7 @@ def main(argv=None):
         "trials": args.trials,
         "budget": args.budget,
         "items": args.items,
+        "require_claims": True,
     }
     completed = _resume_state(str(outdir), run_config) if args.resume else {}
     results = [completed[item["id"]] for item in items if item["id"] in completed]
@@ -423,6 +427,7 @@ def main(argv=None):
             arm_model,
             args.budget,
             reasoning=None if args.arm_reasoning == "default" else args.arm_reasoning,
+            require_claims=True,
         )
         if judge_models:
             result["a4"] = judge_consistency(

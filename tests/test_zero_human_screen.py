@@ -431,3 +431,44 @@ def test_fallback_allows_old_text():
     )
     assert out["claims_status"] == "fallback"
     assert out["pass"] is False
+
+
+def test_report_shows_missing_block(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({
+        "items": [{"id": "x", "a1": {"pass": False, "claims_checked": 0,
+                                     "claims_status": "missing", "claims_error": "no claims block",
+                                     "exercised": False, "fabrications": []},
+                   "a2": {"pass": False, "exercised": False, "claim_overlap": 1.0}}],
+        "summary": {"a1": [0, 1], "a2": [0, 1], "a4": [0, 0], "tokens": 1},
+    }, str(tmp_path))
+    text = (tmp_path / "report.md").read_text()
+    assert "| x | missing |" in text
+
+
+def test_main_loads_zero_human_prompt(tmp_path, monkeypatch):
+    import zero_human_screen as zhs
+
+    seen = {}
+
+    def fake_load(name):
+        seen["name"] = name
+        return "PROMPT"
+
+    def fake_screen(*a, **k):
+        seen["require_claims"] = k.get("require_claims")
+        return {
+            "a1": {"pass": True, "fabrications": [], "claims_checked": 1,
+                   "exercised": True, "claims_status": "ok", "claims_error": None},
+            "a2": {"pass": True, "exercised": True, "claim_overlap": 0.0,
+                   "real_fabrications": [], "decoy_fabrications": []},
+            "real_text": "", "decoy_text": "", "tokens": 1,
+        }
+
+    monkeypatch.setattr(zhs, "load_prompt", fake_load)
+    monkeypatch.setattr(zhs, "ChatClient", lambda **k: None)
+    monkeypatch.setattr(zhs, "screen_item", fake_screen)
+    assert zhs.main(["--limit", "1", "--out", str(tmp_path)]) == 0
+    assert seen["name"] == "zero_human_doctrine.md"
+    assert seen["require_claims"] is True
