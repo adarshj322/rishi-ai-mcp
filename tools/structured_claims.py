@@ -101,3 +101,67 @@ def parse_claims(text):
             return {"claims": [], "error": error}
         claims.append(parsed)
     return {"claims": claims, "error": None}
+
+
+def claim_keys(claims):
+    """Stable comparison keys for A2."""
+    return {
+        f"{claim['scope']}:{claim['varga']}:{claim['planet']}:{claim['sign']}"
+        for claim in claims
+    }
+
+
+def _canonical(value):
+    if not value:
+        return None
+    return SIGNS.get(str(value).strip().lower(), str(value).strip())
+
+
+def check_structured_claims(claims, chart):
+    """Compare structured claims to the chart; errors mean uncheckable input."""
+    contradictions = []
+    errors = []
+    checked = 0
+
+    for claim in claims:
+        varga = claim["varga"]
+        scope = claim["scope"]
+        planet = claim["planet"]
+        sign = claim["sign"]
+        house = claim["house"]
+        label = "transit " if scope == "transit" else ""
+
+        if scope == "transit":
+            data = ((chart.get("transit") or {}).get("planets") or {}).get(planet)
+        elif planet == "Lagna":
+            data = chart.get("lagna")
+        else:
+            data = (chart.get("planets") or {}).get(planet)
+        if data is None:
+            errors.append(f"{label}{planet}: no {scope} data")
+            continue
+
+        if house is not None and not (varga == "D1" and scope == "natal"):
+            errors.append(f"{varga} {planet}: house is only valid for D1 natal")
+
+        field = "sign" if varga == "D1" else f"{varga.lower()}_sign"
+        expected = _canonical(data.get(field))
+        if expected is None:
+            errors.append(f"{varga} {planet}: no {varga} sign in chart")
+        else:
+            checked += 1
+            if expected.lower() != sign.lower():
+                contradictions.append(
+                    f"{label}{varga} {planet} in {sign} (chart: {expected})"
+                )
+
+        if house is not None and varga == "D1" and scope == "natal":
+            expected_house = data.get("house")
+            if expected_house is None:
+                errors.append(f"{varga} {planet}: no house in chart")
+            elif int(expected_house) != house:
+                contradictions.append(
+                    f"{varga} {planet} in house {house} (chart: house {int(expected_house)})"
+                )
+
+    return {"contradictions": contradictions, "checked": checked, "errors": errors}
