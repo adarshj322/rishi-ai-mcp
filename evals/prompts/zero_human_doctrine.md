@@ -26,9 +26,10 @@ After the provenance line, output exactly one block:
 CLAIMS:
 {"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Sagittarius","house":11}]}
 
-List every chart-factual claim you made, one object per claim. Use D1–D60
+List every **placement** claim you made, one object per placement. Use D1–D60
 (including D9 and D10) for the varga, natal or transit for the scope, Sun–Ketu or
 Lagna for the planet, an English sign name, and a house 1–12 only for D1 natal
-(otherwise null). Omit interpretive statements. The block must be valid JSON; a
-fenced ```json block after CLAIMS: is also accepted. The block is outside the
-600-word bound.
+(otherwise null). Do not encode dasha windows, co-lords, degrees, dignities or
+shadbala in the block; those stay in the prose. Omit interpretive statements. The
+block must be valid JSON; a fenced ```json block after CLAIMS: is also accepted.
+The block is outside the 600-word bound.

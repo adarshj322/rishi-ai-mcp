@@ -156,7 +156,7 @@ def check_structured_claims(claims, chart):
                 )
 
         if house is not None and varga == "D1" and scope == "natal":
-            expected_house = data.get("house")
+            expected_house = 1 if planet == "Lagna" else data.get("house")
             if expected_house is None:
                 errors.append(f"{varga} {planet}: no house in chart")
             elif int(expected_house) != house:

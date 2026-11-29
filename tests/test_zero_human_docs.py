@@ -19,3 +19,5 @@ def test_zero_human_prompt_requires_claims_block():
     for field in ("varga", "scope", "planet", "sign", "house"):
         assert field in text
     assert "D10" in text
+    assert "placement" in text.lower()
+    assert "Do not encode dasha" in text

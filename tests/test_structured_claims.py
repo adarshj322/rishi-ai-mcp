@@ -82,3 +82,11 @@ def test_claim_keys_include_scope_and_varga():
         {"varga": "D10", "scope": "natal", "planet": "Sun", "sign": "Cancer", "house": None},
     ])
     assert keys == {"natal:D10:Sun:Cancer"}
+
+
+def test_lagna_house_defaults_to_one():
+    chart = {"lagna": {"sign": "Aquarius"}}
+    out = check_structured_claims([
+        {"varga": "D1", "scope": "natal", "planet": "Lagna", "sign": "Aquarius", "house": 1},
+    ], chart)
+    assert out["errors"] == [] and out["contradictions"] == []
