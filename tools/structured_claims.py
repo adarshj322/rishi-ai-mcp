@@ -5,7 +5,7 @@ import re
 
 from chart_claims import SIGNS
 
-VARGA_RE = re.compile(r"^D(1|2|3|4|7|9|10|12|16|20|24|27|30|40|45|60)$", re.I)
+VARGA_RE = re.compile(r"^D(1|2|3|4|7|9|10|12|16|20|24|27|30|40|60)$", re.I)
 PLANETS = {
     "sun": "Sun", "moon": "Moon", "mars": "Mars", "mercury": "Mercury",
     "jupiter": "Jupiter", "venus": "Venus", "saturn": "Saturn",
@@ -41,12 +41,15 @@ def _balanced(text, start):
 
 
 def _raw_block(text):
-    markers = list(MARKER_RE.finditer(text))
-    if markers:
-        start = text.find("{", markers[-1].end())
-        if start != -1:
-            block = _balanced(text, start)
-            return (block or text[start:].strip()), None
+    starts = [match.end() for match in MARKER_RE.finditer(text)]
+    for start in reversed(starts):
+        brace = text.find("{", start)
+        if brace == -1:
+            continue
+        block = _balanced(text, brace)
+        candidate = block or text[brace:].strip()
+        if '"claims"' in candidate:
+            return candidate, None
     for match in reversed(list(FENCE_RE.finditer(text))):
         if '"claims"' in match.group(1):
             return match.group(1), None
@@ -62,6 +65,8 @@ def _validate_claim(index, claim):
     scope = claim.get("scope")
     if not isinstance(scope, str) or scope.strip().lower() not in ("natal", "transit"):
         return None, f"claim {index}: invalid scope"
+    if scope.strip().lower() == "transit" and varga.strip().upper() != "D1":
+        return None, f"claim {index}: transit claims must use D1"
     planet = PLANETS.get(str(claim.get("planet", "")).strip().lower())
     if planet is None:
         return None, f"claim {index}: unknown planet"
@@ -130,6 +135,10 @@ def check_structured_claims(claims, chart):
         sign = claim["sign"]
         house = claim["house"]
         label = "transit " if scope == "transit" else ""
+
+        if scope == "transit" and varga != "D1":
+            errors.append(f"transit {varga} {planet}: transit claims must use D1")
+            continue
 
         if scope == "transit":
             data = ((chart.get("transit") or {}).get("planets") or {}).get(planet)

@@ -472,3 +472,19 @@ def test_main_loads_zero_human_prompt(tmp_path, monkeypatch):
     assert zhs.main(["--limit", "1", "--out", str(tmp_path)]) == 0
     assert seen["name"] == "zero_human_doctrine.md"
     assert seen["require_claims"] is True
+
+
+def test_report_shows_claim_errors(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({
+        "items": [{"id": "x", "a1": {"pass": False, "claims_checked": 0,
+                                     "claims_status": "ok", "claims_error": None,
+                                     "claim_errors": ["D45 Sun: no D45 sign in chart"],
+                                     "exercised": False, "fabrications": []},
+                   "a2": {"pass": False, "exercised": False, "claim_overlap": 1.0}}],
+        "summary": {"a1": [0, 1], "a2": [0, 1], "a4": [0, 0], "tokens": 1},
+    }, str(tmp_path))
+    text = (tmp_path / "report.md").read_text()
+    assert "| x | ok | fail |" in text
+    assert "D45 Sun: no D45 sign in chart" in text

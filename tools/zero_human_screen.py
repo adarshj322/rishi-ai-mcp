@@ -300,8 +300,11 @@ def write_report(payload, outdir):
         a1 = result.get("a1", {})
         a2 = result.get("a2", {})
         a4 = result.get("a4")
-        fab = ", ".join(a1.get("fabrications", [])) or "—"
-        if not a1.get("exercised", True):
+        issues = list(a1.get("fabrications", [])) + list(a1.get("claim_errors", []))
+        fab = ", ".join(issues) or "—"
+        if a1.get("claim_errors") or a1.get("claims_error"):
+            a1_status = "fail"
+        elif not a1.get("exercised", True):
             a1_status = "not exercised"
         else:
             a1_status = "pass" if a1.get("pass") else "fail"
