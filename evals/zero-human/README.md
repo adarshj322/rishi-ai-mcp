@@ -8,13 +8,17 @@ readings and public resources only. It is a diagnostic, not a substitute for the
 ## What it runs
 
 - **A1 — deterministic chart-fact checks.** Extract chart-fact claims from each reading and
-  recompute them against the engine. A contradiction fails the reading. The checker covers
-  degrees, dates, signs and houses; D10/D9 and transit claims are scoped when labelled, and
-  relative houses ("from Moon") are skipped. Aspects, yogas and dignities are not checked.
+  recompute them against the engine. A contradiction fails the reading. With the zero-human
+  prompt, the reading must end with a `CLAIMS` JSON block; A1 checks each structured claim,
+  including varga and transit scope. The checker covers degrees, dates, signs and houses;
+  D10/D9 and transit claims are scoped when labelled, and relative houses ("from Moon") are
+  skipped. Aspects, yogas and dignities are not checked. Old readings without a block fall
+  back to the regex checker.
 - **A2 — chart-swap.** Generate a reading from the real chart and one from a shifted decoy chart
   (12 hours and 15 days, transit date included). If the two readings make the same chart claims,
-  the pipeline is not reading the chart. A2 fails on identical texts and reads as "not exercised"
-  when either side asserts no numeric, sign or house claim.
+  the pipeline is not reading the chart. With structured claims, A2 compares the two claim sets
+  directly; it fails on identical texts and reads as "not exercised" when either side asserts no
+  claim.
 - **A4 — multi-model judge consistency.** Repeat a clause-level judge across three model families
   and K trials. Report agreement and judge errors. This is **consistency**, not quality, and never
   a validity claim.
@@ -54,6 +58,7 @@ The report is written to `<out>/report.md`; the machine-readable results to `<ou
 |---|---|---|---|---|---|---|
 | 2026-11-21/22 | `0dc419c` | 20 | 16/20 | 14/20 | 12/20 | `hy4-flash-free` max; 3 judges; 0 fabrications; A1/A2 clean when exercised; A4 unstable, 0 judge errors |
 | 2026-11-22 | `21071d2` | 20 | 18/20 | 17/20 | not run | sign/house checker; conservative re-score: 0 real A1 contradictions, 18 exercised; A2 one decoy derived-relation artifact |
+| 2026-11-29 | `47d999b` | 20 | 20/20 | 17/20 | not run | structured claims: 20/20 blocks ok; A1 0 contradictions; A2 3 failures (2 decoy contradictions, 1 overlap 0.50) |
 
 Full report: `results/2026-11-21-grounding-hy4-crossfamily/report.md`;
 interpretation: `results/2026-11-21-grounding-hy4-crossfamily/NOTES.md`.
@@ -61,3 +66,6 @@ Post-hoc sign/house re-score on the saved texts: 93 claims, 0 contradictions.
 
 Sign/house run: `results/2026-11-22-grounding-sign-house/report.md`;
 conservative re-score: `results/2026-11-22-grounding-sign-house/RESCORE.md`.
+
+Structured-claims run: `results/2026-11-29-structured-claims/report.md`;
+interpretation: `results/2026-11-29-structured-claims/NOTES.md`.

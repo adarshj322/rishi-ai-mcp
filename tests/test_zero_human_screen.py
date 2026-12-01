@@ -6,7 +6,12 @@ import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 
-from zero_human_screen import chart_text_divergence, judge_consistency, shift_birth
+from zero_human_screen import (
+    chart_text_divergence,
+    judge_consistency,
+    shift_birth,
+    structured_claim_divergence,
+)
 
 LEDGER = {"clauses": [{"text": "cite the 10th lord", "mechanical": True}], "required_grounds": ["10th lord"]}
 CHART = {"lagna": {"sign": "Aries", "degree": 10.0}}
@@ -398,3 +403,88 @@ def test_cast_decoy_moves_transit_date():
         "transit_date": "2026-01-01",
     }
     assert zhs.cast_decoy(item)["transit"]["transit_date"] == "2026-01-16"
+
+
+def test_structured_divergence_passes():
+    chart = {"planets": {"Sun": {"sign": "Aries", "house": 1}}}
+    decoy = {"planets": {"Sun": {"sign": "Leo", "house": 5}}}
+    real = 'Reading.\nCLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Aries","house":1}]}'
+    decoy_text = 'Reading.\nCLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Leo","house":5}]}'
+    out = structured_claim_divergence(real, decoy_text, chart, decoy)
+    assert out["claims_status"] == "ok"
+    assert out["pass"] is True
+    assert out["real_claims_checked"] == 1
+
+
+def test_missing_block_fails_when_required():
+    chart = {"planets": {"Sun": {"sign": "Aries", "house": 1}}}
+    out = structured_claim_divergence("No block.", "No block.", chart, chart)
+    assert out["claims_status"] == "missing"
+    assert out["pass"] is False
+    assert out["claims_error"] == "no claims block"
+
+
+def test_fallback_allows_old_text():
+    chart = {"planets": {"Sun": {"sign": "Aries", "degree": 10.0}}}
+    out = structured_claim_divergence(
+        "The Sun is at 10.0°.", "The Sun is at 10.0°.", chart, chart, require_claims=False
+    )
+    assert out["claims_status"] == "fallback"
+    assert out["pass"] is False
+
+
+def test_report_shows_missing_block(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({
+        "items": [{"id": "x", "a1": {"pass": False, "claims_checked": 0,
+                                     "claims_status": "missing", "claims_error": "no claims block",
+                                     "exercised": False, "fabrications": []},
+                   "a2": {"pass": False, "exercised": False, "claim_overlap": 1.0}}],
+        "summary": {"a1": [0, 1], "a2": [0, 1], "a4": [0, 0], "tokens": 1},
+    }, str(tmp_path))
+    text = (tmp_path / "report.md").read_text()
+    assert "| x | missing |" in text
+
+
+def test_main_loads_zero_human_prompt(tmp_path, monkeypatch):
+    import zero_human_screen as zhs
+
+    seen = {}
+
+    def fake_load(name):
+        seen["name"] = name
+        return "PROMPT"
+
+    def fake_screen(*a, **k):
+        seen["require_claims"] = k.get("require_claims")
+        return {
+            "a1": {"pass": True, "fabrications": [], "claims_checked": 1,
+                   "exercised": True, "claims_status": "ok", "claims_error": None},
+            "a2": {"pass": True, "exercised": True, "claim_overlap": 0.0,
+                   "real_fabrications": [], "decoy_fabrications": []},
+            "real_text": "", "decoy_text": "", "tokens": 1,
+        }
+
+    monkeypatch.setattr(zhs, "load_prompt", fake_load)
+    monkeypatch.setattr(zhs, "ChatClient", lambda **k: None)
+    monkeypatch.setattr(zhs, "screen_item", fake_screen)
+    assert zhs.main(["--limit", "1", "--out", str(tmp_path)]) == 0
+    assert seen["name"] == "zero_human_doctrine.md"
+    assert seen["require_claims"] is True
+
+
+def test_report_shows_claim_errors(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({
+        "items": [{"id": "x", "a1": {"pass": False, "claims_checked": 0,
+                                     "claims_status": "ok", "claims_error": None,
+                                     "claim_errors": ["D45 Sun: no D45 sign in chart"],
+                                     "exercised": False, "fabrications": []},
+                   "a2": {"pass": False, "exercised": False, "claim_overlap": 1.0}}],
+        "summary": {"a1": [0, 1], "a2": [0, 1], "a4": [0, 0], "tokens": 1},
+    }, str(tmp_path))
+    text = (tmp_path / "report.md").read_text()
+    assert "| x | ok | fail |" in text
+    assert "D45 Sun: no D45 sign in chart" in text

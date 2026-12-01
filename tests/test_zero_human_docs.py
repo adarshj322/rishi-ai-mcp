@@ -10,3 +10,14 @@ def test_zero_human_boundary_and_inventory():
     for name in ("OurNakshatra", "Jyotish-LLM", "BaziQA", "CUET-PG", "BPHS"):
         assert name in resources
     assert "not validated" in readme
+
+
+def test_zero_human_prompt_requires_claims_block():
+    root = pathlib.Path(__file__).resolve().parents[1]
+    text = (root / "evals" / "prompts" / "zero_human_doctrine.md").read_text()
+    assert "CLAIMS:" in text
+    for field in ("varga", "scope", "planet", "sign", "house"):
+        assert field in text
+    assert "D10" in text
+    assert "placement" in text.lower()
+    assert "Do not encode dasha" in text

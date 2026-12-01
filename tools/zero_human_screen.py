@@ -23,6 +23,7 @@ from eval_runner import (
     precompute_chart,
 )
 from eval_scoring import extract_numeric_claims, find_fabrications
+from structured_claims import check_structured_claims, claim_keys, parse_claims
 
 
 def shift_birth(birth: dict, hours: int = 12, days: int = 0) -> dict:
@@ -76,6 +77,62 @@ def chart_text_divergence(
         "claim_overlap": overlap,
         "exercised": exercised,
         "pass": exercised and overlap < 0.5 and fits_own_chart,
+    }
+
+
+def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
+                                require_claims=True):
+    """A1/A2 using the required CLAIMS block; regex only as an old-text fallback."""
+    real = parse_claims(real_text)
+    decoy = parse_claims(decoy_text)
+    errors = [error for error in (real["error"], decoy["error"]) if error]
+    if errors:
+        if not require_claims:
+            out = chart_text_divergence(real_text, decoy_text, real_chart, decoy_chart)
+            out["claims_status"] = "fallback"
+            out["claims_error"] = None
+            return out
+        status = "missing" if "no claims block" in errors else "malformed"
+        return {
+            "real_fabrications": [],
+            "decoy_fabrications": [],
+            "real_claims_checked": 0,
+            "real_sign_house_checked": 0,
+            "claim_overlap": 1.0,
+            "exercised": False,
+            "pass": False,
+            "claims_status": status,
+            "claims_error": errors[0],
+            "real_errors": [],
+            "decoy_errors": [],
+        }
+
+    real_check = check_structured_claims(real["claims"], real_chart)
+    decoy_check = check_structured_claims(decoy["claims"], decoy_chart)
+    real_keys = claim_keys(real["claims"])
+    decoy_keys = claim_keys(decoy["claims"])
+    union = real_keys | decoy_keys
+    overlap = 1.0 if not union else len(real_keys & decoy_keys) / len(union)
+    exercised = bool(real_keys) and bool(decoy_keys)
+    fits_own_chart = not decoy_check["contradictions"] and not decoy_check["errors"]
+    return {
+        "real_fabrications": real_check["contradictions"],
+        "decoy_fabrications": decoy_check["contradictions"],
+        "real_claims_checked": real_check["checked"],
+        "real_sign_house_checked": real_check["checked"],
+        "real_errors": real_check["errors"],
+        "decoy_errors": decoy_check["errors"],
+        "claim_overlap": overlap,
+        "exercised": exercised,
+        "pass": (
+            exercised
+            and overlap < 0.5
+            and fits_own_chart
+            and not real_check["contradictions"]
+            and not real_check["errors"]
+        ),
+        "claims_status": "ok",
+        "claims_error": None,
     }
 
 
@@ -168,7 +225,8 @@ def cast_decoy(item, days=15):
     return precompute_chart(decoy)
 
 
-def screen_item(item, entry, client, doctrine_prompt, arm_model, budget, reasoning="none"):
+def screen_item(item, entry, client, doctrine_prompt, arm_model, budget, reasoning="none",
+                require_claims=False):
     """Run A1/A2 for one item and return both texts plus their checks."""
     chart = precompute_chart(item)
     decoy_chart = cast_decoy(item)
@@ -179,16 +237,24 @@ def screen_item(item, entry, client, doctrine_prompt, arm_model, budget, reasoni
     decoy = run_without(
         client, run_item, decoy_chart, entry, budget, doctrine_prompt, reasoning=reasoning
     )
-    divergence = chart_text_divergence(
-        real["text"], decoy["text"], chart, decoy_chart
+    divergence = structured_claim_divergence(
+        real["text"], decoy["text"], chart, decoy_chart, require_claims=require_claims
     )
     claims_checked = divergence["real_claims_checked"]
     return {
         "a1": {
-            "pass": not divergence["real_fabrications"] and claims_checked > 0,
+            "pass": (
+                not divergence["real_fabrications"]
+                and claims_checked > 0
+                and not divergence.get("claims_error")
+                and not divergence.get("real_errors")
+            ),
             "fabrications": divergence["real_fabrications"],
             "claims_checked": claims_checked,
             "sign_house_checked": divergence["real_sign_house_checked"],
+            "claims_status": divergence.get("claims_status"),
+            "claims_error": divergence.get("claims_error"),
+            "claim_errors": divergence.get("real_errors", []),
             "exercised": claims_checked > 0,
         },
         "a2": divergence,
@@ -227,15 +293,18 @@ def write_report(payload, outdir):
         "",
         "## Per item",
         "",
-        "| Item | A1 | Claims | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Item | Block | A1 | Claims | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for result in payload.get("items", []):
         a1 = result.get("a1", {})
         a2 = result.get("a2", {})
         a4 = result.get("a4")
-        fab = ", ".join(a1.get("fabrications", [])) or "—"
-        if not a1.get("exercised", True):
+        issues = list(a1.get("fabrications", [])) + list(a1.get("claim_errors", []))
+        fab = ", ".join(issues) or "—"
+        if a1.get("claim_errors") or a1.get("claims_error"):
+            a1_status = "fail"
+        elif not a1.get("exercised", True):
             a1_status = "not exercised"
         else:
             a1_status = "pass" if a1.get("pass") else "fail"
@@ -246,7 +315,8 @@ def write_report(payload, outdir):
         a4_agreement = "not run" if a4 is None else format(a4.get("pairwise_agreement", 0), ".2f")
         a4_clauses = "not run" if a4 is None else format(a4.get("clause_agreement", 0), ".2f")
         lines.append(
-            f"| {result.get('id', '?')} | {a1_status} | {a1.get('claims_checked', 0)} | {fab} "
+            f"| {result.get('id', '?')} | {a1.get('claims_status', '—')} | {a1_status} "
+            f"| {a1.get('claims_checked', 0)} | {fab} "
             f"| {a2_status} "
             f"| {a2.get('claim_overlap', 0):.2f} "
             f"| {a4_agreement} | {a4_clauses} |"
@@ -274,6 +344,8 @@ def write_report(payload, outdir):
             "claim; otherwise it reads as not exercised, not chart-blind.",
             "- A2 shifts birth time by 12 hours and date by 15 days so sign claims diverge.",
             "- A2 shows chart sensitivity, not chart truth.",
+            "- A missing or malformed claims block is an A1 failure when the "
+            "zero-human prompt is used.",
             "- A4 measures agreement among judges. A panel can agree on the same wrong verdict.",
             "- Nothing here measures reading quality or correspondence to the person.",
         ]
@@ -323,7 +395,7 @@ def main(argv=None):
     if args.limit:
         items = items[: args.limit]
     ledger = load_ledger(protocol="v2")
-    doctrine = load_prompt("doctrine_system.md")
+    doctrine = load_prompt("zero_human_doctrine.md")
     client = ChatClient(transport=args.transport)
     arm_model = args.arm_model or {
         "openrouter": "deepseek/deepseek-v4.1-flash",
@@ -342,6 +414,7 @@ def main(argv=None):
         "trials": args.trials,
         "budget": args.budget,
         "items": args.items,
+        "require_claims": True,
     }
     completed = _resume_state(str(outdir), run_config) if args.resume else {}
     results = [completed[item["id"]] for item in items if item["id"] in completed]
@@ -357,6 +430,7 @@ def main(argv=None):
             arm_model,
             args.budget,
             reasoning=None if args.arm_reasoning == "default" else args.arm_reasoning,
+            require_claims=True,
         )
         if judge_models:
             result["a4"] = judge_consistency(

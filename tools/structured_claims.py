@@ -1,0 +1,176 @@
+"""Parse the required CLAIMS block from a zero-human reading."""
+
+import json
+import re
+
+from chart_claims import SIGNS
+
+VARGA_RE = re.compile(r"^D(1|2|3|4|7|9|10|12|16|20|24|27|30|40|60)$", re.I)
+PLANETS = {
+    "sun": "Sun", "moon": "Moon", "mars": "Mars", "mercury": "Mercury",
+    "jupiter": "Jupiter", "venus": "Venus", "saturn": "Saturn",
+    "rahu": "Rahu", "ketu": "Ketu", "lagna": "Lagna", "ascendant": "Lagna",
+}
+MARKER_RE = re.compile(r"CLAIMS\s*:", re.I)
+FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.S | re.I)
+
+
+def _balanced(text, start):
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(text)):
+        char = text[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start: index + 1]
+    return None
+
+
+def _raw_block(text):
+    starts = [match.end() for match in MARKER_RE.finditer(text)]
+    for start in reversed(starts):
+        brace = text.find("{", start)
+        if brace == -1:
+            continue
+        block = _balanced(text, brace)
+        candidate = block or text[brace:].strip()
+        if '"claims"' in candidate:
+            return candidate, None
+    for match in reversed(list(FENCE_RE.finditer(text))):
+        if '"claims"' in match.group(1):
+            return match.group(1), None
+    return None, "no claims block"
+
+
+def _validate_claim(index, claim):
+    if not isinstance(claim, dict):
+        return None, f"claim {index}: not an object"
+    varga = claim.get("varga")
+    if not isinstance(varga, str) or not VARGA_RE.match(varga.strip()):
+        return None, f"claim {index}: invalid varga"
+    scope = claim.get("scope")
+    if not isinstance(scope, str) or scope.strip().lower() not in ("natal", "transit"):
+        return None, f"claim {index}: invalid scope"
+    if scope.strip().lower() == "transit" and varga.strip().upper() != "D1":
+        return None, f"claim {index}: transit claims must use D1"
+    planet = PLANETS.get(str(claim.get("planet", "")).strip().lower())
+    if planet is None:
+        return None, f"claim {index}: unknown planet"
+    sign = SIGNS.get(str(claim.get("sign", "")).strip().lower())
+    if sign is None:
+        return None, f"claim {index}: unknown sign"
+    house = claim.get("house")
+    if house is not None:
+        if isinstance(house, bool) or not isinstance(house, int) or not 1 <= house <= 12:
+            return None, f"claim {index}: invalid house"
+    return {
+        "varga": varga.strip().upper(),
+        "scope": scope.strip().lower(),
+        "planet": planet,
+        "sign": sign,
+        "house": house,
+    }, None
+
+
+def parse_claims(text):
+    """Return {"claims": [...], "error": None} or an error string."""
+    raw, error = _raw_block(text)
+    if error:
+        return {"claims": [], "error": error}
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        return {"claims": [], "error": f"invalid JSON: {exc.msg}"}
+    if not isinstance(payload, dict) or not isinstance(payload.get("claims"), list):
+        return {"claims": [], "error": "invalid block: expected a claims list"}
+    if not payload["claims"]:
+        return {"claims": [], "error": "claims list is empty"}
+    claims = []
+    for index, claim in enumerate(payload["claims"], start=1):
+        parsed, error = _validate_claim(index, claim)
+        if error:
+            return {"claims": [], "error": error}
+        claims.append(parsed)
+    return {"claims": claims, "error": None}
+
+
+def claim_keys(claims):
+    """Stable comparison keys for A2."""
+    return {
+        f"{claim['scope']}:{claim['varga']}:{claim['planet']}:{claim['sign']}"
+        for claim in claims
+    }
+
+
+def _canonical(value):
+    if not value:
+        return None
+    return SIGNS.get(str(value).strip().lower(), str(value).strip())
+
+
+def check_structured_claims(claims, chart):
+    """Compare structured claims to the chart; errors mean uncheckable input."""
+    contradictions = []
+    errors = []
+    checked = 0
+
+    for claim in claims:
+        varga = claim["varga"]
+        scope = claim["scope"]
+        planet = claim["planet"]
+        sign = claim["sign"]
+        house = claim["house"]
+        label = "transit " if scope == "transit" else ""
+
+        if scope == "transit" and varga != "D1":
+            errors.append(f"transit {varga} {planet}: transit claims must use D1")
+            continue
+
+        if scope == "transit":
+            data = ((chart.get("transit") or {}).get("planets") or {}).get(planet)
+        elif planet == "Lagna":
+            data = chart.get("lagna")
+        else:
+            data = (chart.get("planets") or {}).get(planet)
+        if data is None:
+            errors.append(f"{label}{planet}: no {scope} data")
+            continue
+
+        if house is not None and not (varga == "D1" and scope == "natal"):
+            errors.append(f"{varga} {planet}: house is only valid for D1 natal")
+
+        field = "sign" if varga == "D1" else f"{varga.lower()}_sign"
+        expected = _canonical(data.get(field))
+        if expected is None:
+            errors.append(f"{varga} {planet}: no {varga} sign in chart")
+        else:
+            checked += 1
+            if expected.lower() != sign.lower():
+                contradictions.append(
+                    f"{label}{varga} {planet} in {sign} (chart: {expected})"
+                )
+
+        if house is not None and varga == "D1" and scope == "natal":
+            expected_house = 1 if planet == "Lagna" else data.get("house")
+            if expected_house is None:
+                errors.append(f"{varga} {planet}: no house in chart")
+            elif int(expected_house) != house:
+                contradictions.append(
+                    f"{varga} {planet} in house {house} (chart: house {int(expected_house)})"
+                )
+
+    return {"contradictions": contradictions, "checked": checked, "errors": errors}
