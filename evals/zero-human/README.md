@@ -10,7 +10,8 @@ readings and public resources only. It is a diagnostic, not a substitute for the
 - **A1 — deterministic chart-fact checks.** Extract chart-fact claims from each reading and
   recompute them against the engine. A contradiction fails the reading. With the zero-human
   prompt, the reading must end with a `CLAIMS` JSON block; A1 checks each structured claim,
-  including varga and transit scope. The checker covers degrees, dates, signs and houses;
+  including varga and transit scope, plus an optional `dashas` array for maha–prana lord and
+  window claims. The checker covers degrees, dates, signs and houses;
   D10/D9 and transit claims are scoped when labelled, and relative houses ("from Moon") are
   skipped. Aspects, yogas and dignities are not checked. Old readings without a block fall
   back to the regex checker.
