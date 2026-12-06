@@ -488,3 +488,13 @@ def test_report_shows_claim_errors(tmp_path):
     text = (tmp_path / "report.md").read_text()
     assert "| x | ok | fail |" in text
     assert "D45 Sun: no D45 sign in chart" in text
+
+
+def test_structured_divergence_counts_dashas():
+    chart = {"dashas": {"maha": {"planet": "Saturn", "start": "2010-10-10", "end": "2029-10-10"}}}
+    real = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Saturn","start":"2010-10-10","end":"2029-10-10"}]}'
+    decoy = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Sun","start":"2010-10-10","end":"2029-10-10"}]}'
+    out = structured_claim_divergence(real, decoy, chart, chart)
+    assert out["claims_status"] == "ok"
+    assert out["real_claims_checked"] == 1
+    assert out["exercised"] is True

@@ -91,6 +91,7 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
             out = chart_text_divergence(real_text, decoy_text, real_chart, decoy_chart)
             out["claims_status"] = "fallback"
             out["claims_error"] = None
+            out["dashas_checked"] = 0
             return out
         status = "missing" if "no claims block" in errors else "malformed"
         return {
@@ -98,6 +99,7 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
             "decoy_fabrications": [],
             "real_claims_checked": 0,
             "real_sign_house_checked": 0,
+            "dashas_checked": 0,
             "claim_overlap": 1.0,
             "exercised": False,
             "pass": False,
@@ -107,10 +109,10 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
             "decoy_errors": [],
         }
 
-    real_check = check_structured_claims(real["claims"], real_chart)
-    decoy_check = check_structured_claims(decoy["claims"], decoy_chart)
-    real_keys = claim_keys(real["claims"])
-    decoy_keys = claim_keys(decoy["claims"])
+    real_check = check_structured_claims(real["claims"], real_chart, real["dashas"])
+    decoy_check = check_structured_claims(decoy["claims"], decoy_chart, decoy["dashas"])
+    real_keys = claim_keys(real["claims"], real["dashas"])
+    decoy_keys = claim_keys(decoy["claims"], decoy["dashas"])
     union = real_keys | decoy_keys
     overlap = 1.0 if not union else len(real_keys & decoy_keys) / len(union)
     exercised = bool(real_keys) and bool(decoy_keys)
@@ -118,8 +120,9 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
     return {
         "real_fabrications": real_check["contradictions"],
         "decoy_fabrications": decoy_check["contradictions"],
-        "real_claims_checked": real_check["checked"],
+        "real_claims_checked": real_check["checked"] + real_check["dashas_checked"],
         "real_sign_house_checked": real_check["checked"],
+        "dashas_checked": real_check["dashas_checked"],
         "real_errors": real_check["errors"],
         "decoy_errors": decoy_check["errors"],
         "claim_overlap": overlap,
@@ -252,6 +255,7 @@ def screen_item(item, entry, client, doctrine_prompt, arm_model, budget, reasoni
             "fabrications": divergence["real_fabrications"],
             "claims_checked": claims_checked,
             "sign_house_checked": divergence["real_sign_house_checked"],
+            "dashas_checked": divergence.get("dashas_checked", 0),
             "claims_status": divergence.get("claims_status"),
             "claims_error": divergence.get("claims_error"),
             "claim_errors": divergence.get("real_errors", []),
