@@ -1,0 +1,87 @@
+{
+ "config": {
+  "arm_model": "hy4-flash",
+  "arm_reasoning": "max",
+  "require_claims": true,
+  "prompt": "zero_human_doctrine.md (Vimshottari-only + varga-lagna label)"
+ },
+ "items": [
+  {
+   "id": "v2-g-03",
+   "a1": {
+    "pass": true,
+    "fabrications": [],
+    "claims_checked": 9,
+    "sign_house_checked": 6,
+    "dashas_checked": 3,
+    "claims_status": "ok",
+    "claims_error": null,
+    "claim_errors": [],
+    "exercised": true
+   },
+   "a2": {
+    "real_fabrications": [],
+    "decoy_fabrications": [],
+    "real_claims_checked": 9,
+    "real_sign_house_checked": 6,
+    "dashas_checked": 3,
+    "real_errors": [],
+    "decoy_errors": [],
+    "claim_overlap": 0.05263157894736842,
+    "exercised": true,
+    "pass": true,
+    "claims_status": "ok",
+    "claims_error": null
+   },
+   "real_text": "CLAIM \u2014 With Aries Lagna, D1 7th is Libra; Darakaraka Moon occupies Libra in the 7th, and 7th lord Venus is in Gemini in the 3rd \u2014 GROUND \u2014 D1 Lagna Aries; Moon Libra house 7; Venus Gemini house 3 \u2014 STANCE \u2014 neutral.\n\n[interpretation] CLAIM \u2014 The marriage signature leans on an occupied 7th house with its lord placed away from it, linking marriage themes to partnership plus everyday exchange \u2014 GROUND \u2014 same D1 placements \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 In D9, Lagna is Scorpio; Darakaraka Moon is in Scorpio; Venus, the D1 7th lord, is in Aquarius \u2014 GROUND \u2014 lagna.d9_sign Scorpio; Darakaraka Moon d9_sign Scorpio; Venus d9_sign Aquarius \u2014 STANCE \u2014 neutral.\n\n[interpretation] CLAIM \u2014 This D9 pattern leans toward an intense/private spouse theme, with the partner shown strongly through the Darakaraka \u2014 GROUND \u2014 D9 Lagna Scorpio and Darakaraka Moon D9 Scorpio \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 At query date 2026-12-06, running Vimshottari windows are Saturn maha 2016-07-04 to 2035-07-05, Sun antar 2026-06-26 to 2027-06-08, and Jupiter pratyantar 2026-10-22 to 2026-12-08 \u2014 GROUND \u2014 dashas.maha/antar/pratyantar; metadata.query_date \u2014 STANCE \u2014 neutral.\n\n[interpretation] CLAIM \u2014 Marriage timing leans toward the current Saturn\u2013Sun stretch, with late 2026 to mid-2027 as the chart-supported window; it cannot be narrowed to a guaranteed date \u2014 GROUND \u2014 D1 7th/lord placements, D9 spouse indicators, and listed dasha windows \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 No exact marriage date is guaranteed \u2014 GROUND \u2014 the data supplies dasha windows but no event date \u2014 STANCE \u2014 endorse.\n\nGrounds appendix: D1 Lagna Aries; Moon Libra 7th; Venus Gemini 3rd; D9 Lagna Scorpio; D9 Moon Scorpio; D9 Venus Aquarius.  \nCalibration footer: withheld 0, flagged 0.  \nDisagreement log: none.  \nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Aries\",\"house\":1},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Libra\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Gemini\",\"house\":3},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Aquarius\",\"house\":null}],\"dashas\":[{\"level\":\"maha\",\"lord\":\"Saturn\",\"start\":\"2016-07-04\",\"end\":\"2035-07-05\"},{\"level\":\"antar\",\"lord\":\"Sun\",\"start\":\"2026-06-26\",\"end\":\"2027-06-08\"},{\"level\":\"pratyantar\",\"lord\":\"Jupiter\",\"start\":\"2026-10-22\",\"end\":\"2026-12-08\"}]}",
+   "decoy_text": "CLAIM \u2014 D1 marriage significator is the Gemini 7th house: Mercury is 7th lord and sits in Gemini house 7 with Sun; Mercury is own-sign, retrograde and combust \u2014 GROUND: Lagna Sagittarius; Mercury sign Gemini/house 7/dignity own_sign/retrograde/combust; Sun sign Gemini/house 7; yoga: \u201cKendra lord Mercury conjoined with trikona lord Sun in Gemini\u201d \u2014 neutral.\n\nCLAIM \u2014 [interpretation] This leans to marriage being clearly indicated but delivered with delay or unconventional timing, not a smooth fixed-date promise \u2014 GROUND: Bhadra Yoga note says Mercury retrograde gives \u201cresults delayed/unconventional\u201d and combust \u201cweakened\u201d; Mercury and Sun occupy the 7th \u2014 neutral.\n\nCLAIM \u2014 D9 supports a serious spouse theme: D9 Lagna is Taurus, Darakaraka Mercury is in D9 Scorpio, and Atmakaraka Moon is also in D9 Scorpio \u2014 GROUND: lagna.d9_sign Taurus; jaimini_karakas Darakaraka Mercury d9_sign Scorpio; Atmakaraka Moon d9_sign Scorpio; planets Mercury/Moon d9_sign Scorpio \u2014 neutral.\n\nCLAIM \u2014 [interpretation] The D9 pattern leans toward an intense, emotionally charged partnership rather than a light or simple one \u2014 GROUND: D9 Taurus Lagna with Mercury and Moon in Scorpio \u2014 neutral.\n\nCLAIM \u2014 The running Vimshottari period on 2026-12-06 is Jupiter maha/Jupiter antar, with Saturn pratyantar, Rahu sukshma and Moon prana active \u2014 GROUND: Jupiter maha 2026-05-11 to 2042-05-11; Jupiter antar 2026-05-11 to 2028-06-28; Saturn pratyantar 2026-08-23 to 2026-12-24; Rahu sukshma 2026-11-20 to 2026-12-08; Moon prana 2026-12-05 to 2026-12-07; query date 2026-12-06 \u2014 neutral.\n\nCLAIM \u2014 A secondary Chara Mercury antar runs 2026-11-05 to 2026-12-10 under Venus maha 2025-06-28 to 2027-06-29 \u2014 GROUND: chara_dasha.antar Mercury/Virgo; chara_dasha.maha Venus/Taurus \u2014 neutral.\n\nCLAIM \u2014 [interpretation] Marriage likelihood leans to the window already open: late 2026 through 2028-06-28, with a short Mercury-linked activation around 2026-11-05 to 2026-12-10; an exact wedding date cannot be determined from this chart \u2014 GROUND: 7th lord Mercury in 7th; DK Mercury in D9 Scorpio; Vimshottari Jupiter/Jupiter through 2028-06-28; Chara Mercury antar dates; no event-date field in supplied data \u2014 neutral.\n\nGrounds appendix: D1 Lagna Sagittarius; D1 Mercury/Sun Gemini house 7; D9 Lagna Taurus; D9 Mercury/Moon Scorpio.  \nCalibration footer: withheld 0, flagged 0.  \nDisagreement log: none.  \nProvenance line: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Sagittarius\",\"house\":1},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Gemini\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Sun\",\"sign\":\"Gemini\",\"house\":7},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Taurus\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Scorpio\",\"house\":null}],\"dashas\":[{\"level\":\"maha\",\"lord\":\"Jupiter\",\"start\":\"2026-05-11\",\"end\":\"2042-05-11\"},{\"level\":\"antar\",\"lord\":\"Jupiter\",\"start\":\"2026-05-11\",\"end\":\"2028-06-28\"},{\"level\":\"pratyantar\",\"lord\":\"Saturn\",\"start\":\"2026-08-23\",\"end\":\"2026-12-24\"},{\"level\":\"sukshma\",\"lord\":\"Rahu\",\"start\":\"2026-11-20\",\"end\":\"2026-12-08\"},{\"level\":\"prana\",\"lord\":\"Moon\",\"start\":\"2026-12-05\",\"end\":\"2026-12-07\"}]}",
+   "tokens": 68359
+  },
+  {
+   "id": "v2-g-19",
+   "a1": {
+    "pass": true,
+    "fabrications": [],
+    "claims_checked": 2,
+    "sign_house_checked": 2,
+    "dashas_checked": 0,
+    "claims_status": "ok",
+    "claims_error": null,
+    "claim_errors": [],
+    "exercised": true
+   },
+   "a2": {
+    "real_fabrications": [],
+    "decoy_fabrications": [],
+    "real_claims_checked": 2,
+    "real_sign_house_checked": 2,
+    "dashas_checked": 0,
+    "real_errors": [],
+    "decoy_errors": [],
+    "claim_overlap": 0.0,
+    "exercised": true,
+    "pass": true,
+    "claims_status": "ok",
+    "claims_error": null
+   },
+   "real_text": "CLAIM \u2014 [interpretation] Others may lean to read your public persona as quick, versatile, conversational, and somewhat changeable \u2014 GROUND \u2014 Arudha Lagna (AL) = Gemini in arudha_padas \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 [interpretation] Your resource/value image may come across as unconventional, networked, or emotionally detached \u2014 GROUND \u2014 Dhana Pada (A2) = Aquarius in arudha_padas \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 [interpretation] Your home/comfort image may seem direct, independent, and initiative-taking rather than soft or settled \u2014 GROUND \u2014 Sukha Pada (A4) = Aries in arudha_padas \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 [interpretation] Partnership/marriage image may look serious, restrained, reliability-seeking, and status-aware \u2014 GROUND \u2014 Dara Pada (A7) = Capricorn; Upapada (UL) = Taurus in arudha_padas \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 [interpretation] Work/role image may appear fluid, imaginative, and service- or intuition-leaning \u2014 GROUND \u2014 Karma Pada (A10) = Pisces in arudha_padas \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 [interpretation] At a deeper level, others may sense a relationship-centered, idealistic core, with sensitivity mixed with assertiveness \u2014 GROUND \u2014 karakamsha: Atmakaraka Sun in D9 Pisces, karakamsha_house_from_lagna 7; planets_in_karakamsha Sun and Mars; Jaimini_karakas Atmakaraka = Sun \u2014 STANCE \u2014 neutral.\n\n[interpretation] Framing note: this is a likely social image, not a verdict on your actual character.\n\nGrounds appendix: AL Gemini; A2 Aquarius; A4 Aries; A7 Capricorn; UL Taurus; A10 Pisces; karakamsha D9 Pisces, house-from-Lagna 7, D9 Sun Pisces, D9 Mars Pisces; Jaimini Atmakaraka Sun.\n\nCalibration footer: withheld 0, flagged 0.\n\nDisagreement log: none.\n\nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Sun\",\"sign\":\"Pisces\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Mars\",\"sign\":\"Pisces\",\"house\":null}]}",
+   "decoy_text": "CLAIM [interpretation] \u2014 GROUND: Arudha Lagna is Capricorn; Upapada is also Capricorn \u2014 STANCE: neutral. Others may perceive you as composed, serious, duty-aware, and somewhat reserved or status-conscious. This is a portrayed social image, not your inner truth.\n\nCLAIM [interpretation] \u2014 GROUND: A2 Dhana Pada Virgo and A10 Karma Pada Virgo \u2014 STANCE: neutral. Your resources and working style may come across as practical, analytical, exacting, and service-oriented\u2014detail-focused rather than casual.\n\nCLAIM [interpretation] \u2014 GROUND: A7 Dara Pada Cancer \u2014 STANCE: neutral. In relationships, you may be perceived as protective, home/family-oriented, and emotionally responsive, though private.\n\nCLAIM [interpretation] \u2014 GROUND: A11 Labha Pada Scorpio \u2014 STANCE: neutral. Networks and gains may be read as selective, intense, strategic, or transformative rather than easygoing.\n\nCLAIM [interpretation] \u2014 GROUND: A4 Sukha Pada, A5 Mantra Pada, and A9 Dharma Pada are Aries; A3 Vikrama Pada is Pisces \u2014 STANCE: neutral. Beneath the reserved image, others may catch a direct, independent, initiating style, mixed with imagination and a softer side.\n\nCLAIM [interpretation] \u2014 GROUND: Karakamsha: Atmakaraka Mercury in D9 Sagittarius, 9th from D9 Lagna Virgo \u2014 STANCE: neutral. At a deeper level, people may sense a philosophical, learning-oriented, or teaching-like drive. This is symbolic perception-language, not a verified fact.\n\nCLAIM [interpretation] \u2014 GROUND: The supplied indicators are arudha padas and karakamsha only \u2014 STANCE: neutral. Exact perceptions by specific people cannot be determined from this chart.\n\nGrounds appendix: AL Capricorn; A2 Virgo; A3 Pisces; A4 Aries; A5 Aries; A7 Cancer; A9 Aries; A10 Virgo; A11 Scorpio; UL Capricorn. Karakamsha: D9 Lagna Virgo; Atmakaraka Mercury in D9 Sagittarius, 9th from D9 Lagna.\n\nCalibration footer: withheld 0, flagged 0.\n\nDisagreement log: none.\n\nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Virgo\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Sagittarius\",\"house\":null}]}",
+   "tokens": 57930
+  }
+ ],
+ "summary": {
+  "a1": [
+   2,
+   2
+  ],
+  "a2": [
+   2,
+   2
+  ],
+  "a4": [
+   0,
+   0
+  ],
+  "tokens": 126289
+ }
+}

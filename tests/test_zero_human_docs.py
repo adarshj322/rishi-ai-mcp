@@ -28,3 +28,5 @@ def test_prompt_mentions_dashas():
     text = (root / "evals" / "prompts" / "zero_human_doctrine.md").read_text()
     assert '"dashas"' in text
     assert "pratyantar" in text
+    assert "Vimshottari" in text
+    assert "D2 lagna" in text
