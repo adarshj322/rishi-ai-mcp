@@ -18,32 +18,37 @@ Arm output tokens: 1,107,882.
 ## A1 failures
 
 - `v2-g-03` — four contradictions because **Chara** dasha claims were compared to
-  Vimshottari. The block had no `system` field; the prompt now restricts the array
-  to Vimshottari. Re-run with the fixed prompt: **A1/A2 pass**, 3 dasha checks.
+  Vimshottari. The prompt now restricts the array to the currently running
+  Vimshottari window. Re-run: **A1/A2 pass**, 5 dasha checks.
 - `v2-g-19` — four D1-lagna contradictions because D2/D9 lagna claims were labelled
-  `varga: D1`. The prompt now says to label each lagna with its varga. Re-run with
-  the fixed prompt: **A1/A2 pass**.
+  `varga: D1`. The prompt now says to label each lagna with its varga. Re-run:
+  **A1 passes**; A2 still fails on the decoy side (see below).
 - `v2-g-09` — **genuine**: D24 Moon in Aries vs chart Taurus. Remains a contradiction.
 
 With the fixed prompt, the expected A1 is **19/20** (only `v2-g-09` fails).
 
 ## A2 failures
 
-- `v2-g-04` — decoy-side dasha contradictions (Venus maha vs chart Saturn).
-- `v2-g-09` — real-side D24 contradiction.
+- `v2-g-03` — fixed by the corrected-prompt re-run; **pass**.
+- `v2-g-04` — the decoy block contained Chara-style `maha` entries the fixed prompt
+  now forbids. Re-run: **A1/A2 pass**.
+- `v2-g-09` — real-side D24 contradiction; **fails**.
 - `v2-g-13`, `v2-g-14` — claim overlap exactly **0.50** on three-claim items; the
-  rule is “less than half”, so they fail. This is a coarse-threshold artifact, not
-  a decoy contradiction.
-- `v2-g-03`, `v2-g-19` — fixed by the corrected-prompt re-runs.
+  rule is “less than half”, so they fail. Coarse-threshold artifact, not a decoy
+  contradiction.
+- `v2-g-19` — the real reading passes A1, but the **decoy block still labels six
+  varga lagnas as D1**, contradicting the decoy chart. This is a genuine decoy-side
+  labelling failure, not a checker bug; **fails**.
 
-With those re-runs, the expected A2 is **16/20**.
+With the fixed prompt, the measured corrected A2 is **16/20** (`03` and `04` pass;
+`09`, `13`, `14`, `19` remain).
 
 ## Caveats
 
 - The arm is `hy4-flash` (paid); the previous free model was removed mid-project.
   The run is not directly comparable to earlier `hy4-flash-free` runs.
-- Dasha coverage is Vimshottari only. Chara and Yogini claims stay in the prose and
-  are not checked.
+- Dasha coverage is the **currently running Vimshottari** window only. Chara,
+  Yogini and past/future windows stay in the prose and are not checked.
 - The block is still a model-authored claim list; omissions are a coverage limit.
 - A2’s overlap metric is coarse on readings with only three claims.
 - dashaflow used the Moshier fallback (no Swiss `.se1`).

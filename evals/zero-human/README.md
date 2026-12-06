@@ -10,8 +10,8 @@ readings and public resources only. It is a diagnostic, not a substitute for the
 - **A1 — deterministic chart-fact checks.** Extract chart-fact claims from each reading and
   recompute them against the engine. A contradiction fails the reading. With the zero-human
   prompt, the reading must end with a `CLAIMS` JSON block; A1 checks each structured claim,
-  including varga and transit scope, plus an optional `dashas` array for maha–prana lord and
-  window claims. The checker covers degrees, dates, signs and houses;
+  including varga and transit scope, plus an optional `dashas` array for the currently running
+  Vimshottari maha–prana lord and window. The checker covers degrees, dates, signs and houses;
   D10/D9 and transit claims are scoped when labelled, and relative houses ("from Moon") are
   skipped. Aspects, yogas and dignities are not checked. Old readings without a block fall
   back to the regex checker.
@@ -60,7 +60,7 @@ The report is written to `<out>/report.md`; the machine-readable results to `<ou
 | 2026-11-21/22 | `0dc419c` | 20 | 16/20 | 14/20 | 12/20 | `hy4-flash-free` max; 3 judges; 0 fabrications; A1/A2 clean when exercised; A4 unstable, 0 judge errors |
 | 2026-11-22 | `21071d2` | 20 | 18/20 | 17/20 | not run | sign/house checker; conservative re-score: 0 real A1 contradictions, 18 exercised; A2 one decoy derived-relation artifact |
 | 2026-11-29 | `47d999b` | 20 | 20/20 | 17/20 | not run | structured claims: 20/20 blocks ok; A1 0 contradictions; A2 3 failures (2 decoy contradictions, 1 overlap 0.50) |
-| 2026-12-06 | `9ba39df` | 20 | 17/20 (19/20 corrected) | 14/20 (16/20 corrected) | not run | dasha claims: 20/20 blocks ok, 29 dasha checks; corrected-prompt rerun of 03/19 passes; v2-g-09 is a real D24 contradiction |
+| 2026-12-06 | `9ba39df` | 20 | 17/20 (19/20 corrected) | 14/20 (16/20 corrected) | not run | dasha claims: 20/20 blocks ok, 29 dasha checks; corrected-prompt rerun of 03/04 passes; 19 A1 passes but A2 still fails on a decoy D1-lagna block; v2-g-09 is a real D24 contradiction |
 
 Full report: `results/2026-11-21-grounding-hy4-crossfamily/report.md`;
 interpretation: `results/2026-11-21-grounding-hy4-crossfamily/NOTES.md`.

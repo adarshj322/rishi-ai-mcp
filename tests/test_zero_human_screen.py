@@ -510,3 +510,10 @@ def test_report_shows_dasha_count(tmp_path):
         "summary": {"a1": [1, 1], "a2": [1, 1], "a4": [0, 0], "tokens": 1},
     }, str(tmp_path))
     assert "| x | ok | pass | 1 | 1 |" in (tmp_path / "report.md").read_text()
+
+
+def test_report_limit_states_current_dasha_window(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({"items": [], "summary": {"a1": [0, 0], "a2": [0, 0], "a4": [0, 0]}}, str(tmp_path))
+    assert "currently running Vimshottari" in (tmp_path / "report.md").read_text()

@@ -44,5 +44,6 @@ CLAIMS:
 
 Use maha, antar, pratyantar, sukshma or prana; lord Sun–Ketu; ISO dates; start on
 or before end. These are **Vimshottari** dashas only: do not list Chara, Yogini or
-other dasha systems in this array; keep those in the prose. Omit `dashas` if you
-assert no Vimshottari window.
+other dasha systems in this array; keep those in the prose. List only the
+currently running Vimshottari window at each level; past and future windows stay
+in the prose. Omit `dashas` if you assert no current window.

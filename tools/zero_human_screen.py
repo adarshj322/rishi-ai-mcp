@@ -347,7 +347,8 @@ def write_report(payload, outdir):
             "- A2 requires both readings to assert at least one numeric, sign or house "
             "claim; otherwise it reads as not exercised, not chart-blind.",
             "- A2 shifts birth time by 12 hours and date by 15 days so sign claims diverge.",
-            "- Dasha checks compare lord and window only; no interpretation.",
+            "- Dasha checks compare the currently running Vimshottari window at each level; "
+            "past and future windows stay in prose.",
             "- A2 shows chart sensitivity, not chart truth.",
             "- A missing or malformed claims block is an A1 failure when the "
             "zero-human prompt is used.",
