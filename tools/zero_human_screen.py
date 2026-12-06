@@ -218,21 +218,21 @@ def judge_consistency(judge_client, item, entry, chart, text, judge_models, tria
     }
 
 
-def cast_decoy(item, days=15):
+def cast_decoy(item, days=15, query_date=None):
     """Cast a shifted decoy: 12 hours plus 15 days, and shift the transit date."""
     decoy = dict(item, birth=shift_birth(item["birth"], days=days))
     if item.get("transit_date"):
         decoy["transit_date"] = (
             datetime.date.fromisoformat(item["transit_date"]) + datetime.timedelta(days=days)
         ).isoformat()
-    return precompute_chart(decoy)
+    return precompute_chart(decoy, query_date=query_date)
 
 
 def screen_item(item, entry, client, doctrine_prompt, arm_model, budget, reasoning="none",
-                require_claims=False):
+                require_claims=False, query_date=None):
     """Run A1/A2 for one item and return both texts plus their checks."""
-    chart = precompute_chart(item)
-    decoy_chart = cast_decoy(item)
+    chart = precompute_chart(item, query_date=query_date)
+    decoy_chart = cast_decoy(item, query_date=query_date)
     run_item = dict(item, model=arm_model)
     real = run_without(
         client, run_item, chart, entry, budget, doctrine_prompt, reasoning=reasoning
@@ -369,6 +369,7 @@ def write_report(payload, outdir):
             "trials",
             "budget",
             "items",
+            "query_date",
             "engine",
         ):
             if key in config:
@@ -395,6 +396,7 @@ def main(argv=None):
     parser.add_argument("--budget", type=int, default=700)
     parser.add_argument("--arm-reasoning", default="none")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--query-date", default=datetime.date.today().isoformat())
     args = parser.parse_args(argv)
 
     items = load_jsonl(args.items, protocol="v2")
@@ -421,6 +423,7 @@ def main(argv=None):
         "budget": args.budget,
         "items": args.items,
         "require_claims": True,
+        "query_date": args.query_date,
     }
     completed = _resume_state(str(outdir), run_config) if args.resume else {}
     results = [completed[item["id"]] for item in items if item["id"] in completed]
@@ -437,6 +440,7 @@ def main(argv=None):
             args.budget,
             reasoning=None if args.arm_reasoning == "default" else args.arm_reasoning,
             require_claims=True,
+            query_date=args.query_date,
         )
         if judge_models:
             result["a4"] = judge_consistency(

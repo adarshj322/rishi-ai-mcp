@@ -517,3 +517,58 @@ def test_report_limit_states_current_dasha_window(tmp_path):
 
     write_report({"items": [], "summary": {"a1": [0, 0], "a2": [0, 0], "a4": [0, 0]}}, str(tmp_path))
     assert "currently running Vimshottari" in (tmp_path / "report.md").read_text()
+
+
+def test_precompute_chart_threads_query_date(monkeypatch):
+    import dashaflow
+    from eval_runner import precompute_chart
+
+    seen = {}
+
+    def fake_cast(*args, **kwargs):
+        seen.update(kwargs)
+        return {}
+
+    monkeypatch.setattr(dashaflow, "cast_chart", fake_cast)
+    item = {"birth": {"dob": "2000-01-01", "time": "04:20", "lat": 0, "lon": 0, "tz": "UTC"}}
+    precompute_chart(item, query_date="2026-11-21")
+    assert seen["query_date"] == "2026-11-21"
+
+
+def test_cast_decoy_threads_query_date(monkeypatch):
+    import zero_human_screen as zhs
+
+    seen = {}
+
+    def fake_precompute(item, query_date=None):
+        seen["query_date"] = query_date
+        return {}
+
+    monkeypatch.setattr(zhs, "precompute_chart", fake_precompute)
+    item = {"birth": {"dob": "2000-01-01", "time": "04:20", "lat": 0, "lon": 0, "tz": "UTC"}}
+    zhs.cast_decoy(item, query_date="2026-11-21")
+    assert seen["query_date"] == "2026-11-21"
+
+
+def test_main_records_query_date(tmp_path, monkeypatch):
+    import zero_human_screen as zhs
+
+    seen = {}
+
+    def fake_screen(*a, **k):
+        seen["query_date"] = k.get("query_date")
+        return {
+            "a1": {"pass": True, "fabrications": [], "claims_checked": 1,
+                   "exercised": True, "claims_status": "ok", "claims_error": None},
+            "a2": {"pass": True, "exercised": True, "claim_overlap": 0.0,
+                   "real_fabrications": [], "decoy_fabrications": []},
+            "real_text": "", "decoy_text": "", "tokens": 1,
+        }
+
+    monkeypatch.setattr(zhs, "ChatClient", lambda **k: None)
+    monkeypatch.setattr(zhs, "screen_item", fake_screen)
+    assert zhs.main(["--limit", "1", "--out", str(tmp_path),
+                     "--query-date", "2026-11-21"]) == 0
+    assert seen["query_date"] == "2026-11-21"
+    payload = json.loads((tmp_path / "results.json").read_text())
+    assert payload["config"]["query_date"] == "2026-11-21"
