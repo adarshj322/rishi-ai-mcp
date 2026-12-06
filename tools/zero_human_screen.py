@@ -91,6 +91,7 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
             out = chart_text_divergence(real_text, decoy_text, real_chart, decoy_chart)
             out["claims_status"] = "fallback"
             out["claims_error"] = None
+            out["dashas_checked"] = 0
             return out
         status = "missing" if "no claims block" in errors else "malformed"
         return {
@@ -98,6 +99,7 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
             "decoy_fabrications": [],
             "real_claims_checked": 0,
             "real_sign_house_checked": 0,
+            "dashas_checked": 0,
             "claim_overlap": 1.0,
             "exercised": False,
             "pass": False,
@@ -107,10 +109,10 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
             "decoy_errors": [],
         }
 
-    real_check = check_structured_claims(real["claims"], real_chart)
-    decoy_check = check_structured_claims(decoy["claims"], decoy_chart)
-    real_keys = claim_keys(real["claims"])
-    decoy_keys = claim_keys(decoy["claims"])
+    real_check = check_structured_claims(real["claims"], real_chart, real["dashas"])
+    decoy_check = check_structured_claims(decoy["claims"], decoy_chart, decoy["dashas"])
+    real_keys = claim_keys(real["claims"], real["dashas"])
+    decoy_keys = claim_keys(decoy["claims"], decoy["dashas"])
     union = real_keys | decoy_keys
     overlap = 1.0 if not union else len(real_keys & decoy_keys) / len(union)
     exercised = bool(real_keys) and bool(decoy_keys)
@@ -118,8 +120,9 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
     return {
         "real_fabrications": real_check["contradictions"],
         "decoy_fabrications": decoy_check["contradictions"],
-        "real_claims_checked": real_check["checked"],
+        "real_claims_checked": real_check["checked"] + real_check["dashas_checked"],
         "real_sign_house_checked": real_check["checked"],
+        "dashas_checked": real_check["dashas_checked"],
         "real_errors": real_check["errors"],
         "decoy_errors": decoy_check["errors"],
         "claim_overlap": overlap,
@@ -252,6 +255,7 @@ def screen_item(item, entry, client, doctrine_prompt, arm_model, budget, reasoni
             "fabrications": divergence["real_fabrications"],
             "claims_checked": claims_checked,
             "sign_house_checked": divergence["real_sign_house_checked"],
+            "dashas_checked": divergence.get("dashas_checked", 0),
             "claims_status": divergence.get("claims_status"),
             "claims_error": divergence.get("claims_error"),
             "claim_errors": divergence.get("real_errors", []),
@@ -293,8 +297,8 @@ def write_report(payload, outdir):
         "",
         "## Per item",
         "",
-        "| Item | Block | A1 | Claims | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Item | Block | A1 | Claims | Dashas | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for result in payload.get("items", []):
         a1 = result.get("a1", {})
@@ -316,7 +320,7 @@ def write_report(payload, outdir):
         a4_clauses = "not run" if a4 is None else format(a4.get("clause_agreement", 0), ".2f")
         lines.append(
             f"| {result.get('id', '?')} | {a1.get('claims_status', '—')} | {a1_status} "
-            f"| {a1.get('claims_checked', 0)} | {fab} "
+            f"| {a1.get('claims_checked', 0)} | {a1.get('dashas_checked', 0)} | {fab} "
             f"| {a2_status} "
             f"| {a2.get('claim_overlap', 0):.2f} "
             f"| {a4_agreement} | {a4_clauses} |"
@@ -343,6 +347,8 @@ def write_report(payload, outdir):
             "- A2 requires both readings to assert at least one numeric, sign or house "
             "claim; otherwise it reads as not exercised, not chart-blind.",
             "- A2 shifts birth time by 12 hours and date by 15 days so sign claims diverge.",
+            "- Dasha checks compare the currently running Vimshottari window at each level; "
+            "past and future windows stay in prose.",
             "- A2 shows chart sensitivity, not chart truth.",
             "- A missing or malformed claims block is an A1 failure when the "
             "zero-human prompt is used.",

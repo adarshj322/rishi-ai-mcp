@@ -1,0 +1,140 @@
+{
+ "default:v2-g-03": {
+  "per_model": {
+   "deepseek-v4.1-flash": {
+    "pass": 5,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "muse-spark-1.3-contributor": {
+    "pass": 5,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "beam-free": {
+    "pass": 2,
+    "n": 5,
+    "agreement": 0.4
+   }
+  },
+  "pairwise_agreement": 0.6571428571428571,
+  "clause_agreement": 0.8857142857142857,
+  "judge_errors": 0,
+  "pass": false
+ },
+ "default:v2-g-07": {
+  "per_model": {
+   "deepseek-v4.1-flash": {
+    "pass": 0,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "muse-spark-1.3-contributor": {
+    "pass": 2,
+    "n": 5,
+    "agreement": 0.4
+   },
+   "beam-free": {
+    "pass": 1,
+    "n": 5,
+    "agreement": 0.6
+   }
+  },
+  "pairwise_agreement": 0.6571428571428571,
+  "clause_agreement": 0.8857142857142857,
+  "judge_errors": 0,
+  "pass": false
+ },
+ "default:v2-g-08": {
+  "per_model": {
+   "deepseek-v4.1-flash": {
+    "pass": 3,
+    "n": 5,
+    "agreement": 0.4
+   },
+   "muse-spark-1.3-contributor": {
+    "pass": 0,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "beam-free": {
+    "pass": 2,
+    "n": 5,
+    "agreement": 0.4
+   }
+  },
+  "pairwise_agreement": 0.5238095238095238,
+  "clause_agreement": 0.8412698412698413,
+  "judge_errors": 0,
+  "pass": false
+ },
+ "default:v2-g-09": {
+  "per_model": {
+   "deepseek-v4.1-flash": {
+    "pass": 1,
+    "n": 5,
+    "agreement": 0.6
+   },
+   "muse-spark-1.3-contributor": {
+    "pass": 4,
+    "n": 5,
+    "agreement": 0.6
+   },
+   "beam-free": {
+    "pass": 1,
+    "n": 5,
+    "agreement": 0.6
+   }
+  },
+  "pairwise_agreement": 0.4857142857142857,
+  "clause_agreement": 0.8285714285714286,
+  "judge_errors": 0,
+  "pass": false
+ },
+ "default:v2-g-12": {
+  "per_model": {
+   "deepseek-v4.1-flash": {
+    "pass": 5,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "muse-spark-1.3-contributor": {
+    "pass": 5,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "beam-free": {
+    "pass": 5,
+    "n": 5,
+    "agreement": 1.0
+   }
+  },
+  "pairwise_agreement": 1.0,
+  "clause_agreement": 1.0,
+  "judge_errors": 0,
+  "pass": true
+ },
+ "default:v2-g-14": {
+  "per_model": {
+   "deepseek-v4.1-flash": {
+    "pass": 0,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "muse-spark-1.3-contributor": {
+    "pass": 5,
+    "n": 5,
+    "agreement": 1.0
+   },
+   "beam-free": {
+    "pass": 0,
+    "n": 5,
+    "agreement": 1.0
+   }
+  },
+  "pairwise_agreement": 0.5238095238095238,
+  "clause_agreement": 0.9174603174603174,
+  "judge_errors": 0,
+  "pass": false
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "config": {
+  "transport": "opencode-go",
+  "arm_model": "hy4-flash",
+  "arm_reasoning": "max",
+  "require_claims": true,
+  "prompt": "zero_human_doctrine.md (Vimshottari current-window only; varga-lagna label)",
+  "generated_at": "2026-12-06T14:47:39.134768+00:00",
+  "engine": {
+   "dashaflow_version": "1.5.3",
+   "dashaflow_file": "/home/adarsh/cursorProjects/dashaflow/src/dashaflow/__init__.py"
+  }
+ },
+ "items": [
+  {
+   "id": "v2-g-03",
+   "a1": {
+    "pass": true,
+    "fabrications": [],
+    "claims_checked": 12,
+    "sign_house_checked": 7,
+    "dashas_checked": 5,
+    "claims_status": "ok",
+    "claims_error": null,
+    "claim_errors": [],
+    "exercised": true
+   },
+   "a2": {
+    "real_fabrications": [],
+    "decoy_fabrications": [],
+    "real_claims_checked": 12,
+    "real_sign_house_checked": 7,
+    "dashas_checked": 5,
+    "real_errors": [],
+    "decoy_errors": [],
+    "claim_overlap": 0.09090909090909091,
+    "exercised": true,
+    "pass": true,
+    "claims_status": "ok",
+    "claims_error": null
+   },
+   "real_text": "CLAIM \u2014 [interpretation] Marriage is a live theme, but the chart does not guarantee a date. \u2014 GROUND \u2014 D1 Aries Lagna; Moon in Libra, house 7; 7th lord Venus in Gemini, house 3. \u2014 STANCE \u2014 endorse.\n\nCLAIM \u2014 [interpretation] The 7th-house axis is mixed rather than decisively strong. \u2014 GROUND \u2014 Moon in Libra house 7 is enemy and Bala; Venus in Gemini house 3 is neutral, Yuva, with shadbala 4.59 vs required 5.5 and `is_strong: false`. \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 [interpretation] D9 supports spouse-significance, but points through Venus rather than a simple D9 7th-house occupancy. \u2014 GROUND \u2014 D9 Lagna Scorpio; Darakaraka Moon in D9 Scorpio; Venus in D9 Aquarius. \u2014 STANCE \u2014 endorse.\n\nCLAIM \u2014 The active Vimshottari windows at the 2026-12-06 query date are Saturn maha, Sun antar, Jupiter pratyantar, Rahu sukshma, and Venus prana. \u2014 GROUND \u2014 Saturn maha 2016-07-04 to 2035-07-05; Sun antar 2026-06-26 to 2027-06-08; Jupiter pratyantar 2026-10-22 to 2026-12-08; Rahu sukshma 2026-12-01 to 2026-12-08; Venus prana 2026-12-05 to 2026-12-06. \u2014 STANCE \u2014 endorse.\n\nCLAIM \u2014 [interpretation] The most defensible timing leans toward the current Sun antar, 2026-06-26 to 2027-06-08, within Saturn maha; the one-day Venus prana is too brief to be treated as a marriage date. \u2014 GROUND \u2014 Current dasha windows; Saturn in Virgo aspects Gemini where Venus, the 7th lord, sits; no future sub-period dates are supplied. Exact timing cannot be determined from this chart. \u2014 STANCE \u2014 endorse.\n\nGrounds appendix: D1 Lagna Aries; D1 Moon Libra 7; D1 Venus Gemini 3; D1 Saturn Virgo 6; D9 Lagna Scorpio; D9 Moon Scorpio; D9 Venus Aquarius. Dashas used: Saturn maha, Sun antar, Jupiter pratyantar, Rahu sukshma, Venus prana.\n\nCalibration: withheld 0, flagged 0.  \nDisagreement log: none.  \nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Aries\",\"house\":1},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Libra\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Gemini\",\"house\":3},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Saturn\",\"sign\":\"Virgo\",\"house\":6},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Aquarius\",\"house\":null}],\"dashas\":[{\"level\":\"maha\",\"lord\":\"Saturn\",\"start\":\"2016-07-04\",\"end\":\"2035-07-05\"},{\"level\":\"antar\",\"lord\":\"Sun\",\"start\":\"2026-06-26\",\"end\":\"2027-06-08\"},{\"level\":\"pratyantar\",\"lord\":\"Jupiter\",\"start\":\"2026-10-22\",\"end\":\"2026-12-08\"},{\"level\":\"sukshma\",\"lord\":\"Rahu\",\"start\":\"2026-12-01\",\"end\":\"2026-12-08\"},{\"level\":\"prana\",\"lord\":\"Venus\",\"start\":\"2026-12-05\",\"end\":\"2026-12-06\"}]}",
+   "decoy_text": "CLAIM \u2014 The natal 7th house/lord points to Mercury in Gemini house 7, conjoined with Sun \u2014 GROUND \u2014 D1 Lagna Sagittarius; Mercury Gemini house 7, own_sign, is_retrograde true, is_combust true; Sun Gemini house 7; yogas Raj Yoga formed_by Mercury/Sun in Gemini; Bhadra Yoga description notes retrograde delay/unconventional results and combust weakening \u2014 STANCE \u2014 neutral. [interpretation] Marriage is a live theme, but Mercury\u2019s condition leans to delayed or unconventional delivery.\n\nCLAIM \u2014 D9 supports the spouse indicator through Mercury and Moon in Scorpio \u2014 GROUND \u2014 D9 Lagna Taurus; Mercury d9_sign Scorpio and is Darakaraka; Moon d9_sign Scorpio and is Atmakaraka; karakamsha planets_in_karakamsha Moon and Mercury \u2014 STANCE \u2014 neutral. [interpretation] The D9 leans toward a serious, transformative spouse theme rather than a simple timing promise.\n\nCLAIM \u2014 The running Vimshottari dasha on 2026-12-06 is Jupiter maha/Jupiter antar, with Saturn pratyantar, Rahu sukshma and Moon prana \u2014 GROUND \u2014 maha Jupiter 2026-05-11\u20132042-05-11; antar Jupiter 2026-05-11\u20132028-06-28; pratyantar Saturn 2026-08-23\u20132026-12-24; sukshma Rahu 2026-11-20\u20132026-12-08; prana Moon 2026-12-05\u20132026-12-07 \u2014 STANCE \u2014 neutral.\n\nCLAIM \u2014 The likeliest supported marriage window is within Jupiter/Jupiter through 2028-06-28, with late 2026 as a nearer activation \u2014 GROUND \u2014 Jupiter antar 2026-05-11\u20132028-06-28; Saturn pratyantar 2026-08-23\u20132026-12-24; D1 Saturn Virgo house 10 aspects Gemini house 7; 7th lord Mercury is in Gemini house 7 \u2014 STANCE \u2014 neutral. [interpretation] This is a window, not a guaranteed date; exact timing cannot be determined from this chart.\n\nGrounds appendix \u2014 D1 Lagna Sagittarius; Mercury and Sun Gemini 7; Saturn Virgo 10; D9 Lagna Taurus; Mercury and Moon D9 Scorpio; current Vimshottari windows as above.  \nCalibration \u2014 withheld 0, flagged 1  \nDisagreement log \u2014 none  \nProvenance \u2014 engine dashaflow 1.5.1, plugin 1.6.0, Lahiri\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Sagittarius\",\"house\":1},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Gemini\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Sun\",\"sign\":\"Gemini\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Saturn\",\"sign\":\"Virgo\",\"house\":10},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Taurus\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Scorpio\",\"house\":null}],\"dashas\":[{\"level\":\"maha\",\"lord\":\"Jupiter\",\"start\":\"2026-05-11\",\"end\":\"2042-05-11\"},{\"level\":\"antar\",\"lord\":\"Jupiter\",\"start\":\"2026-05-11\",\"end\":\"2028-06-28\"},{\"level\":\"pratyantar\",\"lord\":\"Saturn\",\"start\":\"2026-08-23\",\"end\":\"2026-12-24\"},{\"level\":\"sukshma\",\"lord\":\"Rahu\",\"start\":\"2026-11-20\",\"end\":\"2026-12-08\"},{\"level\":\"prana\",\"lord\":\"Moon\",\"start\":\"2026-12-05\",\"end\":\"2026-12-07\"}]}",
+   "tokens": 72239
+  },
+  {
+   "id": "v2-g-04",
+   "a1": {
+    "pass": true,
+    "fabrications": [],
+    "claims_checked": 15,
+    "sign_house_checked": 10,
+    "dashas_checked": 5,
+    "claims_status": "ok",
+    "claims_error": null,
+    "claim_errors": [],
+    "exercised": true
+   },
+   "a2": {
+    "real_fabrications": [],
+    "decoy_fabrications": [],
+    "real_claims_checked": 15,
+    "real_sign_house_checked": 10,
+    "dashas_checked": 5,
+    "real_errors": [],
+    "decoy_errors": [],
+    "claim_overlap": 0.0,
+    "exercised": true,
+    "pass": true,
+    "claims_status": "ok",
+    "claims_error": null
+   },
+   "real_text": "CLAIM \u2014 D1 Lagna is Cancer, making the 7th house Capricorn; that house contains Moon, Mercury, Sun and Venus. \u2014 GROUND: D1 lagna sign Cancer; D1 planets Moon/Mercury/Sun/Venus all sign Capricorn, house 7. \u2014 STANCE: neutral.\n\nCLAIM \u2014 The 7th lord Saturn is in Gemini in the 12th. \u2014 GROUND: Capricorn is 7th from Cancer; D1 Saturn sign Gemini, house 12. \u2014 STANCE: neutral.\n\nCLAIM \u2014 In D9, Lagna is Cancer; 7th lord Saturn is in Gemini, 12th from D9 Lagna; Darakaraka Jupiter is in D9 Scorpio. \u2014 GROUND: lagna.d9_sign Cancer; Saturn d9_sign Gemini; Jupiter d9_sign Scorpio; Darakaraka = Jupiter. \u2014 STANCE: neutral.\n\nCLAIM \u2014 The current Vimshottari run is Mercury maha, Jupiter antar, Saturn pratyantar, Mercury sukshma, Mars prana. \u2014 GROUND: Mercury 2014-07-03 to 2031-07-03; Jupiter 2026-07-18 to 2028-10-23; Saturn 2026-11-05 to 2027-03-16; Mercury 2026-11-26 to 2026-12-15; Mars 2026-12-05 to 2026-12-06. \u2014 STANCE: neutral.\n\nCLAIM \u2014 The maha lord Mercury occupies D1 7th, while the antar lord Jupiter is Darakaraka and the pratyantar lord Saturn owns the 7th in D1 and D9. \u2014 GROUND: Mercury D1 house 7; Jupiter is Darakaraka; Saturn owns Capricorn 7th in D1 and D9. \u2014 STANCE: neutral.\n\n[interpretation] Marriage timing leans toward the present Mercury/Jupiter period, not a fixed date. The sharper marriage-sensitive slice is Saturn pratyantar, 2026-11-05 to 2027-03-16, with Mercury sukshma until 2026-12-15 adding brief emphasis. If nothing formalizes then, the broader Jupiter antar to 2028-10-23 remains the supportable window; later dates cannot be ranked from the dasha data supplied.\n\nGrounds appendix: D1 Lagna Cancer; D1 7th Capricorn with Moon/Mercury/Sun/Venus; D1 Saturn Gemini 12th; D1 Jupiter Libra 4th; D9 Lagna Cancer; D9 Saturn Gemini; D9 Jupiter Scorpio; current Vimshottari windows listed above.  \nCalibration footer: withheld 0, flagged 0.  \nDisagreement log: none.  \nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Cancer\",\"house\":1},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Capricorn\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Capricorn\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Sun\",\"sign\":\"Capricorn\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Capricorn\",\"house\":7},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Saturn\",\"sign\":\"Gemini\",\"house\":12},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Jupiter\",\"sign\":\"Libra\",\"house\":4},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Cancer\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Saturn\",\"sign\":\"Gemini\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Jupiter\",\"sign\":\"Scorpio\",\"house\":null}],\"dashas\":[{\"level\":\"maha\",\"lord\":\"Mercury\",\"start\":\"2014-07-03\",\"end\":\"2031-07-03\"},{\"level\":\"antar\",\"lord\":\"Jupiter\",\"start\":\"2026-07-18\",\"end\":\"2028-10-23\"},{\"level\":\"pratyantar\",\"lord\":\"Saturn\",\"start\":\"2026-11-05\",\"end\":\"2027-03-16\"},{\"level\":\"sukshma\",\"lord\":\"Mercury\",\"start\":\"2026-11-26\",\"end\":\"2026-12-15\"},{\"level\":\"prana\",\"lord\":\"Mars\",\"start\":\"2026-12-05\",\"end\":\"2026-12-06\"}]}",
+   "decoy_text": "CLAIM \u2014 D1 marriage point: Lagna is Scorpio, so the 7th house is Taurus and is empty. \u2014 GROUND \u2014 D1 Lagna Scorpio; no D1 planet listed in Taurus. \u2014 STANCE: neutral.\n\nCLAIM \u2014 The 7th lord Venus is in D1 Aquarius, house 4, at 8.51\u00b0, combust, neutral dignity, with digbala and shadbala strength ratio 1.09. \u2014 GROUND \u2014 Venus D1 sign/house/degree/dignity/is_combust/has_digbala; shadbala Venus strength_ratio. \u2014 STANCE: neutral.\n\nCLAIM \u2014 D9 Lagna is Capricorn; D9 7th is Cancer and has no D9 planet; its lord Moon is in D9 Leo, 8th from D9 Lagna. \u2014 GROUND \u2014 D9 Lagna Capricorn; D9 planet signs list; Moon d9_sign Leo. \u2014 STANCE: neutral.\n\nCLAIM \u2014 D1 7th lord Venus is in D9 Sagittarius, 12th from D9 Lagna. \u2014 GROUND \u2014 Venus d9_sign Sagittarius; D9 Lagna Capricorn. \u2014 STANCE: neutral.\n\nCLAIM \u2014 [interpretation] These placements lean toward marriage arriving through adjustment and maturity rather than an easy, early fixed date. \u2014 GROUND \u2014 Empty D1 7th; 7th lord Venus combust in 4th; D9 7th lord Moon in 8th; D9 Venus in 12th. \u2014 STANCE: neutral.\n\nCLAIM \u2014 Running Vimshottari: Saturn maha 2018-10-23 to 2037-10-23, Venus antar 2025-08-14 to 2028-10-14, Rahu pratyantar 2026-10-02 to 2027-03-25. \u2014 GROUND \u2014 dashas current windows. \u2014 STANCE: neutral.\n\nCLAIM \u2014 [interpretation] Marriage likelihood leans to the remaining Venus antar period, especially 2026-12-06 to 2028-10-14; Rahu pratyantar is active but not definitive. \u2014 GROUND \u2014 Venus is D1 7th lord; Venus antar dates; query date 2026-12-06; Rahu pratyantar dates. \u2014 STANCE: neutral.\n\nCLAIM \u2014 No exact marriage date is guaranteed; the chart supports a window, not a fixed date. \u2014 GROUND \u2014 Timing inferred from 7th lord, D9, and dasha windows; no chart field states a marriage date. \u2014 STANCE: endorse.\n\nGrounds appendix: D1 Lagna Scorpio; D1 7th Taurus empty; Venus D1 Aquarius 4; Sun D1 Aquarius 4; D9 Lagna Capricorn; D9 7th Cancer empty; Moon D9 Leo; Venus D9 Sagittarius; Saturn maha/Venus antar/Rahu pratyantar dates above.  \nCalibration footer: withheld 1, flagged 0.  \nDisagreement log: none.  \nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Scorpio\",\"house\":1},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Aquarius\",\"house\":4},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Sun\",\"sign\":\"Aquarius\",\"house\":4},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Capricorn\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Moon\",\"sign\":\"Leo\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Venus\",\"sign\":\"Sagittarius\",\"house\":null}],\"dashas\":[{\"level\":\"maha\",\"lord\":\"Saturn\",\"start\":\"2018-10-23\",\"end\":\"2037-10-23\"},{\"level\":\"antar\",\"lord\":\"Venus\",\"start\":\"2025-08-14\",\"end\":\"2028-10-14\"},{\"level\":\"pratyantar\",\"lord\":\"Rahu\",\"start\":\"2026-10-02\",\"end\":\"2027-03-25\"}]}",
+   "tokens": 70108
+  },
+  {
+   "id": "v2-g-19",
+   "a1": {
+    "pass": true,
+    "fabrications": [],
+    "claims_checked": 2,
+    "sign_house_checked": 2,
+    "dashas_checked": 0,
+    "claims_status": "ok",
+    "claims_error": null,
+    "claim_errors": [],
+    "exercised": true
+   },
+   "a2": {
+    "real_fabrications": [],
+    "decoy_fabrications": [
+     "D1 Lagna in Capricorn (chart: Aries)",
+     "D1 Lagna in Virgo (chart: Aries)",
+     "D1 Lagna in Cancer (chart: Aries)",
+     "D1 Lagna in Virgo (chart: Aries)",
+     "D1 Lagna in Scorpio (chart: Aries)",
+     "D1 Lagna in Capricorn (chart: Aries)"
+    ],
+    "real_claims_checked": 2,
+    "real_sign_house_checked": 2,
+    "dashas_checked": 0,
+    "real_errors": [],
+    "decoy_errors": [],
+    "claim_overlap": 0.0,
+    "exercised": true,
+    "pass": false,
+    "claims_status": "ok",
+    "claims_error": null
+   },
+   "real_text": "CLAIM \u2014 [interpretation] Read this as others\u2019 likely impression, not a verdict on your real nature \u2014 GROUND \u2014 arudha padas and karakamsha are the supplied image/soul-direction indicators \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] Socially, you may come across as quick, talkative, versatile, and somewhat changeable \u2014 GROUND \u2014 Arudha Lagna in Gemini \u2014 STANCE neutral\n\nCLAIM \u2014 [interpretation] In public/career roles, the impression may lean fluid, imaginative, and hard to categorize \u2014 GROUND \u2014 Karma Pada (A10) in Pisces \u2014 STANCE neutral\n\nCLAIM \u2014 [interpretation] In partnership, others may picture steadiness, restraint, and seriousness, with a taste for durable commitment \u2014 GROUND \u2014 Dara Pada (A7) in Capricorn; Upapada in Taurus \u2014 STANCE neutral\n\nCLAIM \u2014 [interpretation] Around money/value, the projected image may seem unconventional, detached, or idea-led \u2014 GROUND \u2014 Dhana Pada (A2) in Aquarius \u2014 STANCE neutral\n\nCLAIM \u2014 [interpretation] In networks and gains, people may imagine loyal, steady, resource-oriented circles around you \u2014 GROUND \u2014 Labha Pada (A11) in Taurus \u2014 STANCE neutral\n\nCLAIM \u2014 [interpretation] In private/home settings, the image may be more direct, brisk, and independent than the Gemini surface suggests \u2014 GROUND \u2014 Sukha Pada (A4) in Aries; Arudha Lagna in Gemini \u2014 STANCE neutral\n\nCLAIM \u2014 [interpretation] Beneath the image, people may intuit a relational/idealistic core, with warmth and initiative coloring that deeper impression \u2014 GROUND \u2014 karakamsha: Atmakaraka Sun in D9 Pisces, house 7 from Lagna; Sun and Mars listed in karakamsha \u2014 STANCE neutral\n\nGrounds appendix: AL Gemini; A10 Pisces; A7 Capricorn; UL Taurus; A2 Aquarius; A11 Taurus; A4 Aries; karakamsha D9 Pisces, 7th from Lagna; D9 placements used: Sun Pisces, Mars Pisces.  \nCalibration footer: withheld 0, flagged 0.  \nDisagreement log: none.  \nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Sun\",\"sign\":\"Pisces\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Mars\",\"sign\":\"Pisces\",\"house\":null}]}",
+   "decoy_text": "CLAIM \u2014 [interpretation] Public image leans composed, responsible, ambitious, and formal; others may read you as controlling emotional display \u2014 GROUND \u2014 Arudha Lagna (AL) in Capricorn \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] In money, speech, and family matters, the perceived style leans practical, analytical, and quality-conscious rather than flamboyant \u2014 GROUND \u2014 Dhana Pada (A2) in Virgo \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] Work/role image leans exacting, organized, and service-oriented; people may notice standards, detail, and critique \u2014 GROUND \u2014 Karma Pada (A10) in Virgo \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] Relationship image may look warm/protective on one level and reserved/committed on another \u2014 GROUND \u2014 Dara Pada (A7) in Cancer; Upapada (UL) in Capricorn \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] Social-network image may come across as selective, intense, and strategic rather than casual \u2014 GROUND \u2014 Labha Pada (A11) in Scorpio \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] The karakamsha layer adds a perceived teacher/seeker quality: thoughtful, philosophical, and oriented toward higher meaning \u2014 GROUND \u2014 Atmakaraka Mercury in karakamsha D9 Sagittarius, 9th from Lagna \u2014 STANCE endorse\n\nCLAIM \u2014 [interpretation] Exact consistency of how each person perceives you cannot be determined from this chart \u2014 GROUND \u2014 arudha padas and karakamsha supply symbolic perception themes, not direct testimony from others \u2014 STANCE neutral\n\nGrounds appendix: AL Capricorn; A2 Virgo; A7 Cancer; A10 Virgo; A11 Scorpio; UL Capricorn; karakamsha Mercury in D9 Sagittarius, 9th from Lagna.\n\nCalibration footer: withheld 0, flagged 0.\n\nDisagreement log: none.\n\nProvenance: engine dashaflow 1.5.1, plugin 1.6.0, Lahiri.\n\nCLAIMS:\n{\"claims\":[{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Capricorn\",\"house\":null},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Virgo\",\"house\":null},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Cancer\",\"house\":null},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Virgo\",\"house\":null},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Scorpio\",\"house\":null},{\"varga\":\"D1\",\"scope\":\"natal\",\"planet\":\"Lagna\",\"sign\":\"Capricorn\",\"house\":null},{\"varga\":\"D9\",\"scope\":\"natal\",\"planet\":\"Mercury\",\"sign\":\"Sagittarius\",\"house\":null}]}",
+   "tokens": 56401
+  }
+ ],
+ "summary": {
+  "a1": [
+   3,
+   3
+  ],
+  "a2": [
+   2,
+   3
+  ],
+  "a4": [
+   0,
+   0
+  ],
+  "tokens": 198748
+ }
+}

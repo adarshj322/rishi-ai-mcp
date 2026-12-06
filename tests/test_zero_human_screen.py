@@ -488,3 +488,32 @@ def test_report_shows_claim_errors(tmp_path):
     text = (tmp_path / "report.md").read_text()
     assert "| x | ok | fail |" in text
     assert "D45 Sun: no D45 sign in chart" in text
+
+
+def test_structured_divergence_counts_dashas():
+    chart = {"dashas": {"maha": {"planet": "Saturn", "start": "2010-10-10", "end": "2029-10-10"}}}
+    real = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Saturn","start":"2010-10-10","end":"2029-10-10"}]}'
+    decoy = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Sun","start":"2010-10-10","end":"2029-10-10"}]}'
+    out = structured_claim_divergence(real, decoy, chart, chart)
+    assert out["claims_status"] == "ok"
+    assert out["real_claims_checked"] == 1
+    assert out["exercised"] is True
+
+
+def test_report_shows_dasha_count(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({
+        "items": [{"id": "x", "a1": {"pass": True, "claims_checked": 1, "dashas_checked": 1,
+                                     "claims_status": "ok", "exercised": True, "fabrications": []},
+                   "a2": {"pass": True, "exercised": True, "claim_overlap": 0.0}}],
+        "summary": {"a1": [1, 1], "a2": [1, 1], "a4": [0, 0], "tokens": 1},
+    }, str(tmp_path))
+    assert "| x | ok | pass | 1 | 1 |" in (tmp_path / "report.md").read_text()
+
+
+def test_report_limit_states_current_dasha_window(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({"items": [], "summary": {"a1": [0, 0], "a2": [0, 0], "a4": [0, 0]}}, str(tmp_path))
+    assert "currently running Vimshottari" in (tmp_path / "report.md").read_text()
