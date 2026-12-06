@@ -1,5 +1,6 @@
 """Parse the required CLAIMS block from a zero-human reading."""
 
+import datetime
 import json
 import re
 
@@ -11,6 +12,8 @@ PLANETS = {
     "jupiter": "Jupiter", "venus": "Venus", "saturn": "Saturn",
     "rahu": "Rahu", "ketu": "Ketu", "lagna": "Lagna", "ascendant": "Lagna",
 }
+DASHA_LEVELS = {"maha", "antar", "pratyantar", "sukshma", "prana"}
+DASHA_LORDS = {"Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"}
 MARKER_RE = re.compile(r"CLAIMS\s*:", re.I)
 FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.S | re.I)
 
@@ -86,26 +89,60 @@ def _validate_claim(index, claim):
     }, None
 
 
+def _validate_dasha(index, dasha):
+    if not isinstance(dasha, dict):
+        return None, f"dasha {index}: not an object"
+    level = dasha.get("level")
+    if not isinstance(level, str) or level.strip().lower() not in DASHA_LEVELS:
+        return None, f"dasha {index}: invalid level"
+    lord = PLANETS.get(str(dasha.get("lord", "")).strip().lower())
+    if lord not in DASHA_LORDS:
+        return None, f"dasha {index}: lord must be Sun–Ketu"
+    try:
+        start = datetime.date.fromisoformat(str(dasha.get("start", "")))
+        end = datetime.date.fromisoformat(str(dasha.get("end", "")))
+    except ValueError:
+        return None, f"dasha {index}: invalid date"
+    if start > end:
+        return None, f"dasha {index}: start must be on or before end"
+    return {
+        "level": level.strip().lower(),
+        "lord": lord,
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+    }, None
+
+
 def parse_claims(text):
-    """Return {"claims": [...], "error": None} or an error string."""
+    """Return {"claims": [...], "dashas": [...], "error": None} or an error string."""
+    empty = {"claims": [], "dashas": []}
     raw, error = _raw_block(text)
     if error:
-        return {"claims": [], "error": error}
+        return {**empty, "error": error}
     try:
         payload = json.loads(raw)
     except json.JSONDecodeError as exc:
-        return {"claims": [], "error": f"invalid JSON: {exc.msg}"}
+        return {**empty, "error": f"invalid JSON: {exc.msg}"}
     if not isinstance(payload, dict) or not isinstance(payload.get("claims"), list):
-        return {"claims": [], "error": "invalid block: expected a claims list"}
-    if not payload["claims"]:
-        return {"claims": [], "error": "claims list is empty"}
+        return {**empty, "error": "invalid block: expected a claims list"}
+    raw_dashas = payload.get("dashas", [])
+    if not isinstance(raw_dashas, list):
+        return {**empty, "error": "invalid block: expected a dashas list"}
+    if not payload["claims"] and not raw_dashas:
+        return {**empty, "error": "claims and dashas are both empty"}
     claims = []
     for index, claim in enumerate(payload["claims"], start=1):
         parsed, error = _validate_claim(index, claim)
         if error:
-            return {"claims": [], "error": error}
+            return {**empty, "error": error}
         claims.append(parsed)
-    return {"claims": claims, "error": None}
+    dashas = []
+    for index, dasha in enumerate(raw_dashas, start=1):
+        parsed, error = _validate_dasha(index, dasha)
+        if error:
+            return {**empty, "error": error}
+        dashas.append(parsed)
+    return {"claims": claims, "dashas": dashas, "error": None}
 
 
 def claim_keys(claims):

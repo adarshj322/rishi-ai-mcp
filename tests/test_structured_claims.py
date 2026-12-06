@@ -119,3 +119,25 @@ def test_transit_varga_direct_check_is_an_error():
         {"varga": "D9", "scope": "transit", "planet": "Sun", "sign": "Aries", "house": None},
     ], chart)
     assert out["errors"] == ["transit D9 Sun: transit claims must use D1"]
+
+
+def test_parse_dashas():
+    text = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Saturn","start":"2010-10-10","end":"2029-10-10"}]}'
+    out = parse_claims(text)
+    assert out["error"] is None
+    assert out["dashas"][0]["level"] == "maha"
+    assert out["claims"] == []
+
+
+def test_dasha_bad_level():
+    text = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Lagna","start":"2010-10-10","end":"2029-10-10"}]}'
+    assert parse_claims(text)["error"].startswith("dasha 1")
+
+
+def test_dasha_bad_date():
+    text = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Saturn","start":"2029-10-10","end":"2010-10-10"}]}'
+    assert parse_claims(text)["error"].startswith("dasha 1")
+
+
+def test_both_empty_is_an_error():
+    assert parse_claims('CLAIMS:\n{"claims":[],"dashas":[]}')["error"] == "claims and dashas are both empty"
