@@ -51,6 +51,9 @@ Add `--resume` to continue an interrupted run. The screen writes `<out>/partial.
 after every item and removes it on success. A partial from a different model,
 effort, budget or corpus is refused rather than mixed in.
 
+`--query-date` (default today) pins the chart cast date used for dasha checks. It is
+recorded in the run config, and resuming with a different date is refused.
+
 The report is written to `<out>/report.md`; the machine-readable results to `<out>/results.json`.
 
 ## Results
