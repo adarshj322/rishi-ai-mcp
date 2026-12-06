@@ -141,3 +141,38 @@ def test_dasha_bad_date():
 
 def test_both_empty_is_an_error():
     assert parse_claims('CLAIMS:\n{"claims":[],"dashas":[]}')["error"] == "claims and dashas are both empty"
+
+
+def test_dasha_match():
+    chart = {"dashas": {"maha": {"planet": "Saturn", "start": "2010-10-10", "end": "2029-10-10"}}}
+    out = check_structured_claims([], chart, [{"level": "maha", "lord": "Saturn",
+                                               "start": "2010-10-10", "end": "2029-10-10"}])
+    assert out["contradictions"] == [] and out["dashas_checked"] == 1
+
+
+def test_dasha_lord_mismatch():
+    chart = {"dashas": {"maha": {"planet": "Saturn", "start": "2010-10-10", "end": "2029-10-10"}}}
+    out = check_structured_claims([], chart, [{"level": "maha", "lord": "Sun",
+                                               "start": "2010-10-10", "end": "2029-10-10"}])
+    assert out["contradictions"] == ["dasha maha Sun (chart: Saturn)"]
+
+
+def test_dasha_window_mismatch():
+    chart = {"dashas": {"antar": {"planet": "Rahu", "start": "2024-05-22", "end": "2027-03-29"}}}
+    out = check_structured_claims([], chart, [{"level": "antar", "lord": "Rahu",
+                                               "start": "2024-01-01", "end": "2025-01-01"}])
+    assert out["contradictions"] == [
+        "dasha antar window 2024-01-01..2025-01-01 (chart: 2024-05-22..2027-03-29)"
+    ]
+
+
+def test_dasha_missing_data_is_an_error():
+    out = check_structured_claims([], {}, [{"level": "maha", "lord": "Saturn",
+                                            "start": "2010-10-10", "end": "2029-10-10"}])
+    assert out["errors"] == ["dasha maha: no maha data"]
+
+
+def test_claim_keys_include_dashas():
+    keys = claim_keys([], [{"level": "maha", "lord": "Saturn",
+                            "start": "2010-10-10", "end": "2029-10-10"}])
+    assert keys == {"dasha:maha:Saturn:2010-10-10..2029-10-10"}

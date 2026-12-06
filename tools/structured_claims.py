@@ -145,12 +145,17 @@ def parse_claims(text):
     return {"claims": claims, "dashas": dashas, "error": None}
 
 
-def claim_keys(claims):
+def claim_keys(claims, dashas=None):
     """Stable comparison keys for A2."""
-    return {
+    keys = {
         f"{claim['scope']}:{claim['varga']}:{claim['planet']}:{claim['sign']}"
         for claim in claims
     }
+    for dasha in dashas or []:
+        keys.add(
+            f"dasha:{dasha['level']}:{dasha['lord']}:{dasha['start']}..{dasha['end']}"
+        )
+    return keys
 
 
 def _canonical(value):
@@ -159,11 +164,12 @@ def _canonical(value):
     return SIGNS.get(str(value).strip().lower(), str(value).strip())
 
 
-def check_structured_claims(claims, chart):
+def check_structured_claims(claims, chart, dashas=None):
     """Compare structured claims to the chart; errors mean uncheckable input."""
     contradictions = []
     errors = []
     checked = 0
+    dashas_checked = 0
 
     for claim in claims:
         varga = claim["varga"]
@@ -210,4 +216,33 @@ def check_structured_claims(claims, chart):
                     f"{varga} {planet} in house {house} (chart: house {int(expected_house)})"
                 )
 
-    return {"contradictions": contradictions, "checked": checked, "errors": errors}
+    for dasha in dashas or []:
+        level = dasha["level"]
+        lord = dasha["lord"]
+        start = dasha["start"]
+        end = dasha["end"]
+        data = (chart.get("dashas") or {}).get(level)
+        if data is None:
+            errors.append(f"dasha {level}: no {level} data")
+            continue
+        expected_lord = data.get("planet")
+        if expected_lord is None:
+            errors.append(f"dasha {level}: no lord in chart")
+            continue
+        dashas_checked += 1
+        if expected_lord != lord:
+            contradictions.append(f"dasha {level} {lord} (chart: {expected_lord})")
+        expected_start = str(data.get("start"))
+        expected_end = str(data.get("end"))
+        if start != expected_start or end != expected_end:
+            contradictions.append(
+                f"dasha {level} window {start}..{end} "
+                f"(chart: {expected_start}..{expected_end})"
+            )
+
+    return {
+        "contradictions": contradictions,
+        "checked": checked,
+        "errors": errors,
+        "dashas_checked": dashas_checked,
+    }
