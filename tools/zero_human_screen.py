@@ -297,8 +297,8 @@ def write_report(payload, outdir):
         "",
         "## Per item",
         "",
-        "| Item | Block | A1 | Claims | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Item | Block | A1 | Claims | Dashas | Contradictions | A2 | Claim overlap | A4 agreement | A4 clauses |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for result in payload.get("items", []):
         a1 = result.get("a1", {})
@@ -320,7 +320,7 @@ def write_report(payload, outdir):
         a4_clauses = "not run" if a4 is None else format(a4.get("clause_agreement", 0), ".2f")
         lines.append(
             f"| {result.get('id', '?')} | {a1.get('claims_status', '—')} | {a1_status} "
-            f"| {a1.get('claims_checked', 0)} | {fab} "
+            f"| {a1.get('claims_checked', 0)} | {a1.get('dashas_checked', 0)} | {fab} "
             f"| {a2_status} "
             f"| {a2.get('claim_overlap', 0):.2f} "
             f"| {a4_agreement} | {a4_clauses} |"
@@ -347,6 +347,7 @@ def write_report(payload, outdir):
             "- A2 requires both readings to assert at least one numeric, sign or house "
             "claim; otherwise it reads as not exercised, not chart-blind.",
             "- A2 shifts birth time by 12 hours and date by 15 days so sign claims diverge.",
+            "- Dasha checks compare lord and window only; no interpretation.",
             "- A2 shows chart sensitivity, not chart truth.",
             "- A missing or malformed claims block is an A1 failure when the "
             "zero-human prompt is used.",

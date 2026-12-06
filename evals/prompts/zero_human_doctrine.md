@@ -30,7 +30,16 @@ List every **placement** claim you made, one object per placement. Use one of
 D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D60 for the
 varga; transit claims must use D1 (transit blocks carry no varga signs). Use natal
 or transit for the scope, Sun–Ketu or Lagna for the planet, an English sign name,
-and a house 1–12 only for D1 natal (otherwise null). Do not encode dasha windows,
-co-lords, degrees, dignities or shadbala in the block; those stay in the prose.
+and a house 1–12 only for D1 natal (otherwise null). Do not put dasha windows,
+co-lords, degrees, dignities or shadbala in the placement objects; dasha windows
+go in the separate `dashas` array below, everything else stays in prose.
 Omit interpretive statements. The block must be valid JSON; a fenced ```json block
 after CLAIMS: is also accepted. The block is outside the 600-word bound.
+
+Optionally add a `dashas` array for each dasha window you assert:
+
+CLAIMS:
+{"claims":[...],"dashas":[{"level":"maha","lord":"Saturn","start":"2010-10-10","end":"2029-10-10"}]}
+
+Use maha, antar, pratyantar, sukshma or prana; lord Sun–Ketu; ISO dates; start on
+or before end. Omit `dashas` if you assert no window.

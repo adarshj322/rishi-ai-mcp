@@ -498,3 +498,15 @@ def test_structured_divergence_counts_dashas():
     assert out["claims_status"] == "ok"
     assert out["real_claims_checked"] == 1
     assert out["exercised"] is True
+
+
+def test_report_shows_dasha_count(tmp_path):
+    from zero_human_screen import write_report
+
+    write_report({
+        "items": [{"id": "x", "a1": {"pass": True, "claims_checked": 1, "dashas_checked": 1,
+                                     "claims_status": "ok", "exercised": True, "fabrications": []},
+                   "a2": {"pass": True, "exercised": True, "claim_overlap": 0.0}}],
+        "summary": {"a1": [1, 1], "a2": [1, 1], "a4": [0, 0], "tokens": 1},
+    }, str(tmp_path))
+    assert "| x | ok | pass | 1 | 1 |" in (tmp_path / "report.md").read_text()
