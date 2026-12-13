@@ -29,10 +29,14 @@ Scores:
 | Model | Reasoning | Correct | Accuracy |
 |---|---|---|---|
 | `hy4-flash` | none | 43/75 | **0.573** |
-| `muse-ember-1.1-free` | minimal | pending | pending |
+| `muse-ember-1.1-free` | minimal | 69/75 | **0.920** |
 
 Random baseline is 0.25. This is a Vedic-specific shastra-recall screen,
 not a reading-quality measure.
+
+**Contamination caveat:** `muse-ember` also performed the OCR, so its 0.92 is
+not a clean comparison; familiarity with the transcribed items may inflate it.
+`hy4-flash` did not see the extraction and its 0.573 is the cleaner number.
 
 ## Why the key join is safe
 

@@ -1,0 +1,173 @@
+{
+ "correct": 43,
+ "n": 75,
+ "accuracy": 0.5733333333333334,
+ "errors": [
+  {
+   "id": "43244915991",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244915992",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244915993",
+   "expected": "B",
+   "got": "A"
+  },
+  {
+   "id": "43244915994",
+   "expected": "A",
+   "got": "C"
+  },
+  {
+   "id": "43244915998",
+   "expected": "A",
+   "got": "B"
+  },
+  {
+   "id": "43244915999",
+   "expected": "B",
+   "got": "D"
+  },
+  {
+   "id": "43244916000",
+   "expected": "C",
+   "got": "A"
+  },
+  {
+   "id": "43244916001",
+   "expected": "C",
+   "got": "A"
+  },
+  {
+   "id": "43244916002",
+   "expected": "B",
+   "got": "D"
+  },
+  {
+   "id": "43244916003",
+   "expected": "C",
+   "got": "D"
+  },
+  {
+   "id": "43244916004",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916007",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244916008",
+   "expected": "C",
+   "got": "A"
+  },
+  {
+   "id": "43244916010",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244916011",
+   "expected": "C",
+   "got": "D"
+  },
+  {
+   "id": "43244916019",
+   "expected": "B",
+   "got": "D"
+  },
+  {
+   "id": "43244916020",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916023",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916024",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916025",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916028",
+   "expected": "D",
+   "got": "C"
+  },
+  {
+   "id": "43244916029",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244916032",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244916033",
+   "expected": "A",
+   "got": "C"
+  },
+  {
+   "id": "43244916034",
+   "expected": "D",
+   "got": "A"
+  },
+  {
+   "id": "43244916037",
+   "expected": "B",
+   "got": "D"
+  },
+  {
+   "id": "43244916039",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916042",
+   "expected": "C",
+   "got": "D"
+  },
+  {
+   "id": "43244916048",
+   "expected": "B",
+   "got": "A"
+  },
+  {
+   "id": "43244916056",
+   "expected": "B",
+   "got": "D"
+  },
+  {
+   "id": "43244916062",
+   "expected": "B",
+   "got": "A"
+  },
+  {
+   "id": "43244916063",
+   "expected": "A",
+   "got": "C"
+  }
+ ],
+ "output_tokens": 150,
+ "provenance": {
+  "source": "evals/zero-human/public_exam/cuet_2026.jsonl",
+  "model": "hy4-flash",
+  "reasoning": "none"
+ }
+}
