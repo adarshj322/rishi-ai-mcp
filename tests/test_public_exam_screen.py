@@ -18,3 +18,39 @@ def test_score_exam_marks_correct_and_wrong():
 
     result = score_exam(C(), questions, "m", 100)
     assert result["correct"] == 1 and result["n"] == 2 and result["accuracy"] == 0.5
+
+
+def test_main_creates_out_directory(tmp_path, monkeypatch):
+    import json
+
+    import public_exam_screen as pes
+
+    class FakeClient:
+        def __init__(self, *a, **k):
+            pass
+
+        def complete(self, *a, **k):
+            return {"text": "A", "output_tokens": 1, "input_tokens": 1, "latency_s": 0.0}
+
+    monkeypatch.setattr(pes, "ChatClient", FakeClient)
+    qpath = tmp_path / "q.jsonl"
+    qpath.write_text(
+        json.dumps({"id": "q1", "question": "2+2?", "options": {"A": "4", "B": "5"}, "answer": "A"}) + "\n"
+    )
+    out = tmp_path / "results" / "out.json"
+    assert pes.main(["--questions", str(qpath), "--out", str(out)]) == 0 or out.exists()
+    assert out.exists()
+
+
+def test_score_exam_disables_reasoning_by_default():
+    seen = {}
+
+    class C:
+        def complete(self, *a, **k):
+            seen["reasoning"] = k.get("reasoning")
+            return {"text": "A", "output_tokens": 1, "input_tokens": 1, "latency_s": 0.0}
+
+    questions = [{"id": "q1", "question": "2+2?", "options": {"A": "4", "B": "5"}, "answer": "A"}]
+    result = score_exam(C(), questions, "m", 100)
+    assert seen["reasoning"] == "none"
+    assert result["correct"] == 1
