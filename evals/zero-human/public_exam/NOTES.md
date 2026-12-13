@@ -6,29 +6,36 @@ shastra recall, not chart interpretation or reading quality.
 
 ## BaziQA (ran)
 
-- Corpus: `evals/zero-human/public_exam/baziqa_official.jsonl` — **200 questions**
-  from contest8 2022–2026 with **official** answer keys only.
+- Corpus: `baziqa_official.jsonl` — **200 questions** from contest8 2022–2026
+  with **official** keys only.
 - Built by `tools/extract_baziqa.py` from
   [ChenJiangxi/BaziQA](https://github.com/ChenJiangxi/BaziQA) (MIT).
-  Secondary-source years (2014, 2017, 2019–2021) are excluded so a repost key
-  cannot silently corrupt the score.
-- This is a **Chinese BaZi design analogue** (some cases are Zi Wei/Qi Men),
-  not Vedic content. It tests the harness and gives a no-chart competence
-  number; it licenses no Vedic claim.
-- Run: `evals/zero-human/results/2026-12-13-baziqa-official/`.
+- Chinese BaZi design analogue, not Vedic content.
+- Result: **64/200 = 0.32** (`results/2026-12-13-baziqa-official/`).
 
-## CUET Jyotish-Falit (not extracted)
+## CUET PG 2026 Jyotish-Falit (ACQP11)
 
-- Papers 2022–2026 and final answer keys are public NTA PDFs
-  (subject ACQP11, Sanskrit medium, 75 questions per paper).
-- The 2026 key downloads cleanly (75 QIDs → correct option numbers).
-- The paper text layer contains only option IDs: the Sanskrit/Devanagari
-  stems are rendered as images. Faithful extraction needs OCR plus ID→option
-  mapping, with spot-checks against the official PDFs. That work is left
-  undone deliberately rather than shipping a guessed corpus.
+- Corpus: `cuet_2026.jsonl` — **75 questions**, official NTA final key.
+- Built by `tools/extract_cuet.py`: AglaSem page images → `muse-ember-1.1-free`
+  OCR, with `gemini-4-argon` fallback for four pages; options joined to the
+  official key by the paper's sequential question IDs.
+- OCR is a **draft**: a five-question spot-check matched content but differed in
+  dashes, spacing, and duplicated option labels in some stems. Treat the score
+  as indicative, not a published benchmark number.
+- Raw page JSON: `cuet_2026_ocr/` for audit.
 
-To run:
+Scores:
 
-```bash
-python tools/public_exam_screen.py --questions <your-keyed.jsonl>
-```
+| Model | Reasoning | Correct | Accuracy |
+|---|---|---|---|
+| `hy4-flash` | none | 43/75 | **0.573** |
+| `muse-ember-1.1-free` | minimal | pending | pending |
+
+Random baseline is 0.25. This is a Vedic-specific shastra-recall screen,
+not a reading-quality measure.
+
+## Why the key join is safe
+
+The paper prints question IDs `43244915989`…`43244916063` consecutively; the
+official key has exactly those 75 IDs. The extractor refuses to write a row
+unless all 75 are present.
