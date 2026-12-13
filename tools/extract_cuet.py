@@ -141,7 +141,7 @@ def main():
         rows.append({
             "id": question_id,
             "question": item["question"],
-            "options": {letter: text for letter, text in zip("ABCD", item["options"])},
+            "options": {letter: text for letter, text in zip("ABCD", item["options"], strict=False)},
             "answer": key[question_id],
             "source": "CUET PG 2026 ACQP11 (official key)",
         })
