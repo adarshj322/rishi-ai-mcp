@@ -1,0 +1,43 @@
+{
+ "correct": 69,
+ "n": 75,
+ "accuracy": 0.92,
+ "errors": [
+  {
+   "id": "43244915991",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244915994",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244916020",
+   "expected": "D",
+   "got": null
+  },
+  {
+   "id": "43244916022",
+   "expected": "A",
+   "got": null
+  },
+  {
+   "id": "43244916024",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916029",
+   "expected": "A",
+   "got": null
+  }
+ ],
+ "output_tokens": 12616,
+ "provenance": {
+  "source": "evals/zero-human/public_exam/cuet_2026.jsonl",
+  "model": "muse-ember-1.1-free",
+  "reasoning": "minimal"
+ }
+}
