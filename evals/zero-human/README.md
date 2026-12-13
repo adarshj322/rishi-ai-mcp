@@ -63,7 +63,7 @@ The report is written to `<out>/report.md`; the machine-readable results to `<ou
 | 2026-11-21/22 | `0dc419c` | 20 | 16/20 | 14/20 | 12/20 | `hy4-flash-free` max; 3 judges; 0 fabrications; A1/A2 clean when exercised; A4 unstable, 0 judge errors |
 | 2026-11-22 | `21071d2` | 20 | 18/20 | 17/20 | not run | sign/house checker; conservative re-score: 0 real A1 contradictions, 18 exercised; A2 one decoy derived-relation artifact |
 | 2026-11-29 | `47d999b` | 20 | 20/20 | 17/20 | not run | structured claims: 20/20 blocks ok; A1 0 contradictions; A2 3 failures (2 decoy contradictions, 1 overlap 0.50) |
-| 2026-12-06 | `9ba39df` | 20 | 17/20 (19/20 corrected) | 14/20 (16/20 corrected) | not run | dasha claims: 20/20 blocks ok, 29 dasha checks; corrected-prompt rerun of 03/04 passes; 19 A1 passes but A2 still fails on a decoy D1-lagna block; v2-g-09 is a real D24 contradiction |
+| 2026-12-06 | `9ba39df` | 20 | 17/20 | 14/20 | not run | dasha claims (initial prompt): 20/20 blocks ok, 29 dasha checks; Chara/varga-lagna label failures |
 
 Full report: `results/2026-11-21-grounding-hy4-crossfamily/report.md`;
 interpretation: `results/2026-11-21-grounding-hy4-crossfamily/NOTES.md`.
@@ -75,6 +75,11 @@ conservative re-score: `results/2026-11-22-grounding-sign-house/RESCORE.md`.
 Structured-claims run: `results/2026-11-29-structured-claims/report.md`;
 interpretation: `results/2026-11-29-structured-claims/NOTES.md`.
 
-Dasha run: `results/2026-12-06-dasha-claims/report.md`;
+Dasha run (initial prompt): `results/2026-12-06-dasha-claims/report.md`;
 interpretation: `results/2026-12-06-dasha-claims/NOTES.md`;
 corrected-prompt rerun: `results/2026-12-06-dasha-claims/rerun-fixed-prompt/report.md`.
+
+Clean full run (corrected prompt, query_date 2026-12-06):
+`results/2026-12-06-dasha-claims-full/report.md`;
+interpretation: `results/2026-12-06-dasha-claims-full/NOTES.md` — measured A1 20/20,
+A2 18/20, superseding the projected corrected counts.
