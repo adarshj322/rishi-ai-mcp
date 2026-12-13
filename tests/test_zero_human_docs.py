@@ -36,3 +36,11 @@ def test_prompt_restricts_dashas_to_current_window():
     root = pathlib.Path(__file__).resolve().parents[1]
     text = (root / "evals" / "prompts" / "zero_human_doctrine.md").read_text()
     assert "currently running" in text.lower()
+
+
+def test_prompt_has_worked_varga_example():
+    root = pathlib.Path(__file__).resolve().parents[1]
+    text = (root / "evals" / "prompts" / "zero_human_doctrine.md").read_text()
+    assert '"varga":"D2"' in text
+    assert '"planet":"Lagna"' in text
+    assert "D1 Lagna" in text

@@ -43,10 +43,11 @@ def chart_text_divergence(
 
     A1 is the real reading's contradiction list against the real chart: numeric
     fabrications plus sign/house mismatches. A2 passes only when both readings
-    assert at least one chart claim (numeric, sign or house), the two claim sets
+    assert at least three chart claims (numeric, sign or house), the two claim sets
     share less than half their values, and — when the decoy chart is supplied —
-    the decoy reading fits its own chart. Identical texts always fail: a
-    chart-blind pipeline cannot distinguish the charts.
+    the decoy reading fits its own chart. With fewer than three claims on a side
+    the overlap metric is too coarse, so A2 reads as not exercised. Identical
+    texts always fail: a chart-blind pipeline cannot distinguish the charts.
     """
     real_check = check_claims(real_text, real_chart)
     decoy_check = check_claims(decoy_text, decoy_chart or real_chart)
@@ -67,7 +68,7 @@ def chart_text_divergence(
     }
     union = real_claims | decoy_claims
     overlap = 1.0 if not union else len(real_claims & decoy_claims) / len(union)
-    exercised = bool(real_claims) and bool(decoy_claims)
+    exercised = len(real_claims) >= 3 and len(decoy_claims) >= 3
     fits_own_chart = decoy_chart is None or not decoy_fab
     return {
         "real_fabrications": real_fab,
@@ -82,7 +83,11 @@ def chart_text_divergence(
 
 def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
                                 require_claims=True):
-    """A1/A2 using the required CLAIMS block; regex only as an old-text fallback."""
+    """A1/A2 using the required CLAIMS block; regex only as an old-text fallback.
+
+    A2 is not exercised when either side asserts fewer than three claims, where
+    the overlap metric is too coarse to mean anything.
+    """
     real = parse_claims(real_text)
     decoy = parse_claims(decoy_text)
     errors = [error for error in (real["error"], decoy["error"]) if error]
@@ -115,7 +120,7 @@ def structured_claim_divergence(real_text, decoy_text, real_chart, decoy_chart,
     decoy_keys = claim_keys(decoy["claims"], decoy["dashas"])
     union = real_keys | decoy_keys
     overlap = 1.0 if not union else len(real_keys & decoy_keys) / len(union)
-    exercised = bool(real_keys) and bool(decoy_keys)
+    exercised = len(real_keys) >= 3 and len(decoy_keys) >= 3
     fits_own_chart = not decoy_check["contradictions"] and not decoy_check["errors"]
     return {
         "real_fabrications": real_check["contradictions"],
@@ -344,8 +349,8 @@ def write_report(payload, outdir):
             "(\"from Moon\") and ambiguous trailing-varga claims are skipped.",
             "- A1 counts a reading as pass only when it asserted at least one checkable "
             "claim; zero claims read as not exercised.",
-            "- A2 requires both readings to assert at least one numeric, sign or house "
-            "claim; otherwise it reads as not exercised, not chart-blind.",
+            "- A2 requires at least three claims on each side; with fewer, the overlap "
+            "metric is too coarse and A2 reads as not exercised, not chart-blind.",
             "- A2 shifts birth time by 12 hours and date by 15 days so sign claims diverge.",
             "- Dasha checks compare the currently running Vimshottari window at each level; "
             "past and future windows stay in prose.",

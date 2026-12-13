@@ -60,7 +60,8 @@ def test_a2_fails_identical_texts():
 def test_a2_passes_when_decoy_diverges():
     chart = {"planets": {"Sun": {"degree": 10.0}}}
     result = chart_text_divergence(
-        "The Sun is at 10.0°.", "The Sun is at 22.0° and the Moon is at 5.0°.", chart
+        "Sun 10.0°, Moon 20.0°, Mars 30.0°.",
+        "Sun 22.0°, Moon 21.0°, Mars 31.0°.", chart
     )
     assert result["pass"] is True
 
@@ -121,10 +122,11 @@ def test_a2_fails_when_decoy_contradicts_its_own_chart():
 
 
 def test_a2_passes_when_decoy_fits_its_own_chart():
-    real_chart = {"planets": {"Sun": {"degree": 10.0}}}
-    decoy_chart = {"planets": {"Mars": {"degree": 40.0}}}
+    real_chart = {"planets": {"Sun": {"degree": 10.0}, "Moon": {"degree": 20.0}, "Mars": {"degree": 30.0}}}
+    decoy_chart = {"planets": {"Mars": {"degree": 40.0}, "Moon": {"degree": 41.0}, "Venus": {"degree": 42.0}}}
     result = chart_text_divergence(
-        "The Sun is at 10.0°.", "Mars is at 40.0°.", real_chart, decoy_chart
+        "Sun 10.0°, Moon 20.0°, Mars 30.0°.",
+        "Mars 40.0°, Moon 41.0°, Venus 42.0°.", real_chart, decoy_chart
     )
     assert result["pass"] is True
 
@@ -355,7 +357,9 @@ def test_a2_exercises_sign_claims():
     real_chart = {"planets": {"Sun": {"sign": "Aries", "degree": 10.0}}}
     decoy_chart = {"planets": {"Sun": {"sign": "Leo", "degree": 10.0}}}
     result = chart_text_divergence(
-        "The Sun is in Aries.", "The Sun is in Leo.", real_chart, decoy_chart
+        "The Sun is in Aries. The Moon is in Taurus. Mars is in Gemini.",
+        "The Sun is in Leo. The Moon is in Virgo. Mars is in Libra.",
+        real_chart, decoy_chart
     )
     assert result["exercised"] is True
     assert result["real_fabrications"] == []
@@ -406,14 +410,13 @@ def test_cast_decoy_moves_transit_date():
 
 
 def test_structured_divergence_passes():
-    chart = {"planets": {"Sun": {"sign": "Aries", "house": 1}}}
-    decoy = {"planets": {"Sun": {"sign": "Leo", "house": 5}}}
-    real = 'Reading.\nCLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Aries","house":1}]}'
-    decoy_text = 'Reading.\nCLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Leo","house":5}]}'
+    chart = {"planets": {"Sun": {"sign": "Aries", "house": 1}, "Moon": {"sign": "Taurus", "house": 2}, "Mars": {"sign": "Gemini", "house": 3}}}
+    decoy = {"planets": {"Sun": {"sign": "Leo", "house": 5}, "Moon": {"sign": "Virgo", "house": 6}, "Mars": {"sign": "Libra", "house": 7}}}
+    real = 'Reading.\nCLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Aries","house":1},{"varga":"D1","scope":"natal","planet":"Moon","sign":"Taurus","house":2},{"varga":"D1","scope":"natal","planet":"Mars","sign":"Gemini","house":3}]}'
+    decoy_text = 'Reading.\nCLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Leo","house":5},{"varga":"D1","scope":"natal","planet":"Moon","sign":"Virgo","house":6},{"varga":"D1","scope":"natal","planet":"Mars","sign":"Libra","house":7}]}'
     out = structured_claim_divergence(real, decoy_text, chart, decoy)
     assert out["claims_status"] == "ok"
     assert out["pass"] is True
-    assert out["real_claims_checked"] == 1
 
 
 def test_missing_block_fails_when_required():
@@ -491,12 +494,12 @@ def test_report_shows_claim_errors(tmp_path):
 
 
 def test_structured_divergence_counts_dashas():
-    chart = {"dashas": {"maha": {"planet": "Saturn", "start": "2010-10-10", "end": "2029-10-10"}}}
-    real = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Saturn","start":"2010-10-10","end":"2029-10-10"}]}'
-    decoy = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Sun","start":"2010-10-10","end":"2029-10-10"}]}'
+    chart = {"dashas": {"maha": {"planet": "Saturn", "start": "2010-10-10", "end": "2029-10-10"}, "antar": {"planet": "Rahu", "start": "2024-05-22", "end": "2027-03-29"}, "pratyantar": {"planet": "Moon", "start": "2026-11-02", "end": "2027-01-28"}}}
+    real = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Saturn","start":"2010-10-10","end":"2029-10-10"},{"level":"antar","lord":"Rahu","start":"2024-05-22","end":"2027-03-29"},{"level":"pratyantar","lord":"Moon","start":"2026-11-02","end":"2027-01-28"}]}'
+    decoy = 'CLAIMS:\n{"claims":[],"dashas":[{"level":"maha","lord":"Sun","start":"2010-10-10","end":"2029-10-10"},{"level":"antar","lord":"Mercury","start":"2024-05-22","end":"2027-03-29"},{"level":"pratyantar","lord":"Venus","start":"2026-11-02","end":"2027-01-28"}]}'
     out = structured_claim_divergence(real, decoy, chart, chart)
     assert out["claims_status"] == "ok"
-    assert out["real_claims_checked"] == 1
+    assert out["real_claims_checked"] == 3
     assert out["exercised"] is True
 
 
@@ -572,3 +575,19 @@ def test_main_records_query_date(tmp_path, monkeypatch):
     assert seen["query_date"] == "2026-11-21"
     payload = json.loads((tmp_path / "results.json").read_text())
     assert payload["config"]["query_date"] == "2026-11-21"
+
+
+def test_structured_divergence_skips_tiny_claim_sets():
+    chart = {"planets": {"Sun": {"sign": "Aries", "house": 1}}}
+    real = 'CLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Aries","house":1},{"varga":"D1","scope":"natal","planet":"Moon","sign":"Taurus","house":2}]}'
+    decoy = 'CLAIMS:\n{"claims":[{"varga":"D1","scope":"natal","planet":"Sun","sign":"Aries","house":1},{"varga":"D1","scope":"natal","planet":"Moon","sign":"Gemini","house":3}]}'
+    out = structured_claim_divergence(real, decoy, chart, chart)
+    assert out["exercised"] is False
+
+
+def test_regex_divergence_skips_tiny_claim_sets():
+    chart = {"planets": {"Sun": {"degree": 10.0}, "Moon": {"degree": 20.0}}}
+    out = chart_text_divergence(
+        "Sun 10.0°, Moon 20.0°.", "Sun 10.0°, Moon 21.0°.", chart, chart
+    )
+    assert out["exercised"] is False
