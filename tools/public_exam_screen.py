@@ -63,6 +63,7 @@ def main(argv=None):
     parser.add_argument("--model", default=None)
     parser.add_argument("--budget", type=int, default=4000)
     parser.add_argument("--reasoning", default="none")
+    parser.add_argument("--max-tokens", type=int, default=512)
     args = parser.parse_args(argv)
 
     with open(args.questions, encoding="utf-8") as fh:
@@ -73,6 +74,7 @@ def main(argv=None):
     }[args.transport]
     result = score_exam(
         ChatClient(transport=args.transport), questions, model, args.budget,
+        max_tokens=args.max_tokens,
         reasoning=None if args.reasoning == "default" else args.reasoning,
     )
     result["provenance"] = {"source": args.questions, "model": model, "reasoning": args.reasoning}

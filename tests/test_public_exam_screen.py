@@ -54,3 +54,26 @@ def test_score_exam_disables_reasoning_by_default():
     result = score_exam(C(), questions, "m", 100)
     assert seen["reasoning"] == "none"
     assert result["correct"] == 1
+
+
+def test_main_passes_max_tokens(tmp_path, monkeypatch):
+    import json
+
+    import public_exam_screen as pes
+
+    seen = {}
+
+    class FakeClient:
+        def __init__(self, *a, **k):
+            pass
+
+        def complete(self, *a, **k):
+            seen["max_tokens"] = k.get("max_tokens")
+            return {"text": "A", "output_tokens": 1, "input_tokens": 1, "latency_s": 0.0}
+
+    monkeypatch.setattr(pes, "ChatClient", FakeClient)
+    qpath = tmp_path / "q.jsonl"
+    qpath.write_text(json.dumps({"id": "q1", "question": "2+2?", "options": {"A": "4", "B": "5"}, "answer": "A"}) + "\n")
+    out = tmp_path / "out.json"
+    pes.main(["--questions", str(qpath), "--out", str(out), "--max-tokens", "4096"])
+    assert seen["max_tokens"] == 4096

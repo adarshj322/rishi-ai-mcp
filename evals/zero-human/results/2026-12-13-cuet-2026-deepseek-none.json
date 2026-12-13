@@ -1,0 +1,143 @@
+{
+ "correct": 49,
+ "n": 75,
+ "accuracy": 0.6533333333333333,
+ "errors": [
+  {
+   "id": "43244915991",
+   "expected": "A",
+   "got": "B"
+  },
+  {
+   "id": "43244915992",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244915994",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244915998",
+   "expected": "A",
+   "got": "B"
+  },
+  {
+   "id": "43244916000",
+   "expected": "C",
+   "got": "A"
+  },
+  {
+   "id": "43244916003",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916004",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916006",
+   "expected": "A",
+   "got": "C"
+  },
+  {
+   "id": "43244916008",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916011",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916021",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244916022",
+   "expected": "A",
+   "got": "C"
+  },
+  {
+   "id": "43244916024",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916025",
+   "expected": "D",
+   "got": "C"
+  },
+  {
+   "id": "43244916027",
+   "expected": "A",
+   "got": "B"
+  },
+  {
+   "id": "43244916029",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244916030",
+   "expected": "B",
+   "got": "D"
+  },
+  {
+   "id": "43244916031",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916038",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916039",
+   "expected": "D",
+   "got": "B"
+  },
+  {
+   "id": "43244916040",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916042",
+   "expected": "C",
+   "got": "D"
+  },
+  {
+   "id": "43244916043",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244916046",
+   "expected": "A",
+   "got": "B"
+  },
+  {
+   "id": "43244916055",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916058",
+   "expected": "B",
+   "got": "C"
+  }
+ ],
+ "output_tokens": 150,
+ "provenance": {
+  "source": "evals/zero-human/public_exam/cuet_2026.jsonl",
+  "model": "deepseek-v4.1-flash",
+  "reasoning": "none"
+ }
+}
