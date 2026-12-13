@@ -1,0 +1,58 @@
+{
+ "correct": 66,
+ "n": 75,
+ "accuracy": 0.88,
+ "errors": [
+  {
+   "id": "43244915989",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244915991",
+   "expected": "A",
+   "got": "D"
+  },
+  {
+   "id": "43244915992",
+   "expected": "B",
+   "got": "C"
+  },
+  {
+   "id": "43244915994",
+   "expected": "A",
+   "got": "B"
+  },
+  {
+   "id": "43244916000",
+   "expected": "C",
+   "got": "A"
+  },
+  {
+   "id": "43244916006",
+   "expected": "A",
+   "got": null
+  },
+  {
+   "id": "43244916022",
+   "expected": "A",
+   "got": "C"
+  },
+  {
+   "id": "43244916024",
+   "expected": "C",
+   "got": "B"
+  },
+  {
+   "id": "43244916046",
+   "expected": "A",
+   "got": null
+  }
+ ],
+ "output_tokens": 38953,
+ "provenance": {
+  "source": "evals/zero-human/public_exam/cuet_2026.jsonl",
+  "model": "deepseek-v4.1-flash",
+  "reasoning": "minimal"
+ }
+}

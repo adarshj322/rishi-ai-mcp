@@ -29,6 +29,8 @@ Scores:
 | Model | Reasoning | Correct | Accuracy |
 |---|---|---|---|
 | `hy4-flash` | none | 43/75 | **0.573** |
+| `deepseek-v4.1-flash` | none | 49/75 | **0.653** |
+| `deepseek-v4.1-flash` | minimal | 66/75 | **0.880** |
 | `muse-ember-1.1-free` | minimal | 69/75 | **0.920** |
 
 Random baseline is 0.25. This is a Vedic-specific shastra-recall screen,
@@ -36,7 +38,11 @@ not a reading-quality measure.
 
 **Contamination caveat:** `muse-ember` also performed the OCR, so its 0.92 is
 not a clean comparison; familiarity with the transcribed items may inflate it.
-`hy4-flash` did not see the extraction and its 0.573 is the cleaner number.
+`hy4-flash` and `deepseek` did not see the extraction. The clean best is
+`deepseek-v4.1-flash` at minimal effort: **0.880**.
+
+**Effort matters:** `deepseek` rises 0.653 → 0.880 when reasoning is enabled;
+512 tokens is not enough for its hidden reasoning, so the minimal run used 4096.
 
 ## Why the key join is safe
 
