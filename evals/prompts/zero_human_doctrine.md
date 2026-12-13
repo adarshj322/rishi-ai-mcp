@@ -29,11 +29,17 @@ CLAIMS:
 List every **placement** claim you made, one object per placement. Use one of
 D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D60 for the
 varga; transit claims must use D1 (transit blocks carry no varga signs). Label each
-lagna with its varga: a D2 lagna is `varga: D2`, not D1. Use natal
-or transit for the scope, Sun–Ketu or Lagna for the planet, an English sign name,
-and a house 1–12 only for D1 natal (otherwise null). Do not put dasha windows,
-co-lords, degrees, dignities or shadbala in the placement objects; dasha windows
-go in the separate `dashas` array below, everything else stays in prose.
+lagna with its varga: a D2 lagna is `varga: D2`, not D1.
+
+Correct pattern:
+{"claims":[{"varga":"D1","scope":"natal","planet":"Lagna","sign":"Cancer","house":1},{"varga":"D2","scope":"natal","planet":"Lagna","sign":"Leo","house":null}]}
+Wrong pattern (varga lagna mislabelled as D1 Lagna):
+{"claims":[{"varga":"D1","scope":"natal","planet":"Lagna","sign":"Leo","house":null}]}
+
+Use natal or transit for the scope, Sun–Ketu or Lagna for the planet, an English
+sign name, and a house 1–12 only for D1 natal (otherwise null). Do not put dasha
+windows, co-lords, degrees, dignities or shadbala in the placement objects; dasha
+windows go in the separate `dashas` array below, everything else stays in prose.
 Omit interpretive statements. The block must be valid JSON; a fenced ```json block
 after CLAIMS: is also accepted. The block is outside the 600-word bound.
 

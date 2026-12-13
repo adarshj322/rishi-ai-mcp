@@ -163,13 +163,14 @@ def judge_response(client, item, ledger_entry, chart, response_text, judge_model
             "error": str(last_error)}
 
 
-def precompute_chart(item):
+def precompute_chart(item, query_date=None):
     """Cast the item's chart (and transit, when the item names a date) once."""
     import dashaflow
 
     birth = item["birth"]
     chart = dashaflow.cast_chart(
-        birth["dob"], birth["time"], birth["lat"], birth["lon"], birth["tz"]
+        birth["dob"], birth["time"], birth["lat"], birth["lon"], birth["tz"],
+        query_date=query_date,
     )
     if item.get("transit_date"):
         chart["transit"] = dashaflow.cast_transit(
