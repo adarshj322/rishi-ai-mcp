@@ -19,9 +19,10 @@ shastra recall, not chart interpretation or reading quality.
 - Built by `tools/extract_cuet.py`: AglaSem page images → `muse-ember-1.1-free`
   OCR, with `gemini-4-argon` fallback for four pages; options joined to the
   official key by the paper's sequential question IDs.
-- OCR is a **draft**: a five-question spot-check matched content but differed in
-  dashes, spacing, and duplicated option labels in some stems. Treat the score
-  as indicative, not a published benchmark number.
+- OCR is **verified for option order**: an independent `gemini-4-argon` pass
+  found no reordering; Q36/Q37 matched on targeted re-read. Text remains
+  orthographically noisy (spelling, dashes, matching-list layout), so scores are
+  indicative, not a published benchmark number. See `VERIFICATION.md`.
 - Raw page JSON: `cuet_2026_ocr/` for audit.
 
 Scores:
