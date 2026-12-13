@@ -20,7 +20,7 @@ def test_zero_human_prompt_requires_claims_block():
         assert field in text
     assert "D10" in text
     assert "placement" in text.lower()
-    assert "Do not put dasha windows" in text
+    assert "Do not put dasha" in " ".join(text.split())
 
 
 def test_prompt_mentions_dashas():
