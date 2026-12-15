@@ -2,6 +2,9 @@
 
 **Claim boundary:** chart-grounded, rule-faithful, internally consistent — not validated against expert judgment.
 
+**Verdict:** see [`VERDICT.md`](VERDICT.md) — conformance only; no reading-quality or
+correspondence claim.
+
 This screen exists for the case where no human expert budget is available. It runs on generated
 readings and public resources only. It is a diagnostic, not a substitute for the v2/v2r claim gate.
 
