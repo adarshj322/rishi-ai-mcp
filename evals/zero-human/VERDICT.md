@@ -32,6 +32,12 @@ validated against expert judgment.
 > The screen shows the readings are chart-grounded, rule-faithful and internally
 > consistent on this corpus. It does not show they are good readings.
 
+## Product scope
+
+The `CLAIMS` block and the checker are eval instruments. The shipped `rishi-reading`
+contract (R6) already requires a grounds appendix and a fixed output order; the plugin
+does not emit `CLAIMS` and ships no claims checker. No product change is planned.
+
 ## What would change the verdict
 
 - A public, expert-rated chart–person–text corpus large enough to serve as a
