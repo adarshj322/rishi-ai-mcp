@@ -32,3 +32,6 @@ uv.lock
 .hyperresearch/
 CLAUDE.md
 research/
+
+# Generated CUET verification OCR cache (regenerate with tools/verify_cuet_ocr.py)
+evals/zero-human/public_exam/cuet_2026_ocr_gemini/

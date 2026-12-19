@@ -5,6 +5,10 @@
 **Verdict:** see [`VERDICT.md`](VERDICT.md) — conformance only; no reading-quality or
 correspondence claim.
 
+**Product scope:** the structured `CLAIMS` block is an eval instrument only. The shipped
+`rishi-reading` contract (R6) requires a grounds appendix and a fixed output order; the
+plugin does not emit `CLAIMS` and ships no claims checker.
+
 This screen exists for the case where no human expert budget is available. It runs on generated
 readings and public resources only. It is a diagnostic, not a substitute for the v2/v2r claim gate.
 
