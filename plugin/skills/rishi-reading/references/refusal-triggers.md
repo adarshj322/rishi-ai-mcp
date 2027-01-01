@@ -32,6 +32,16 @@ These are the five checkable-error refusal triggers of contract R4, each spelled
 
 **Response.** The remedy is banned as printed. Either re-issue it anchored to tool-supported grounds, or cut it and state "No remedy indicated" with the reason. Fear-pairing upgrades this trigger to an R4/R5 violation twice over (remedies.md). A user's direct request does not establish grounds; grounds establish grounds.
 
+## Image-derived chart — unusable evidence refuses entirely
+
+When the chart source is an uploaded image and `validate_chart_evidence`
+reports fatal issues (no usable chart facts, schema failure, or contradictory
+overlapping facts), the image is treated as a chart-absent cast: no reading
+prints. Name the blocking issue codes/fields, ask for a clearer image or the
+birth details, and offer nothing as a substitute. Warnings do not refuse the
+whole reading; they withhold or flag only the affected claims, per
+`chart-image-input.md`.
+
 ## Chart absent — refuse entirely
 
 No cast, no reading. When the chart has not been cast (or the cast failed):

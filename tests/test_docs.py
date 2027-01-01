@@ -30,6 +30,7 @@ class TestReadme(unittest.TestCase):
     def test_codex_install_is_pip_sourced(self):
         text = open("README.md", encoding="utf-8").read()
         codex = _section(text, "Codex")
+        self.assertIn("install --host codex", codex)
         self.assertIn("pip install rishi-ai-mcp", codex)
         self.assertIn("os.path.dirname(rishi_ai_mcp.__file__)", codex)
         self.assertIn("~/.codex/skills/rishi-reading", codex)
@@ -48,6 +49,7 @@ class TestReadme(unittest.TestCase):
     def test_opencode_install_is_pip_sourced(self):
         text = open("README.md", encoding="utf-8").read()
         oc = _section(text, "OpenCode")
+        self.assertIn("install --host opencode", oc)
         self.assertIn("pip install rishi-ai-mcp", oc)
         self.assertIn("os.path.dirname(rishi_ai_mcp.__file__)", oc)
         self.assertIn("~/.config/opencode/skills/rishi-reading", oc)
@@ -57,13 +59,14 @@ class TestReadme(unittest.TestCase):
             self.assertNotIn("cp -r skills/", block,
                              "doctrine must come from the installed wheel, not a repo checkout")
 
-    def test_opencode_mcp_snippet_is_flat(self):
+    def test_opencode_mcp_snippet_uses_current_nested_shape(self):
         text = open("README.md", encoding="utf-8").read()
         oc = _section(text, "OpenCode")
         self.assertIn('"vedic-astrology"', oc)
+        self.assertIn('"servers"', oc)
         for block in re.findall(r"```(?:jsonc?|json|toml)\n(.*?)```", oc, re.S):
             self.assertNotIn("mcp.servers", block,
-                             "config snippets must use flat keys; nested mcp.servers is ignored")
+                             "write nested objects, not a dotted literal key")
 
 
 if __name__ == "__main__":

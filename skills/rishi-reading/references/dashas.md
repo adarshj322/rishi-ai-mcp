@@ -52,7 +52,11 @@ The chain is reported as its weakest link constraining it. If the maha lord is s
 
 ## Dasha claims and the boundary of validity
 
-Every dasha statement ends with its boundary: the window frames themes the chart supports; it does not determine events, choices, or dates. The correspondence layer is unclaimed in this plugin regardless of how strong the chain reads (R6, honesty ladder).
+Every dasha statement ends with its boundary: the window frames themes the chart supports; it does not determine events, choices, or dates. The correspondence layer is unclaimed in this plugin regardless of how strong the chain reads (R6, honesty ladder). Carry the cast's `time_sensitivity` verdict with every window; when it is borderline or fragile, say the dates shift with birth-time error and do not present them as event-date precision (ranges belong to the tool's sensitivity output, never invented arithmetic).
+
+## Birth-time sensitivity
+
+The cast's categorical `time_sensitivity` verdict gates dasha timing. On a borderline or fragile verdict, the window is still quoted from `dashas.timeline`, but the reading flags its date boundary as birth-time-sensitive and never upgrades it to a prediction or event promise.
 
 ## Other dasha systems
 

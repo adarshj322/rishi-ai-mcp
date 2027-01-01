@@ -267,10 +267,10 @@ class TestSlice2Honesty(unittest.TestCase):
         result = cast_vedic_chart("1990-04-15", "14:30:45", 28.6139, 77.2090, "Asia/Kolkata")
         self.assertEqual(result["lagna"]["sign"], "Leo")
 
-    def test_full_detail_has_no_sensitivity_section(self):
+    def test_full_detail_includes_time_sensitivity(self):
         result = cast_vedic_chart("1990-04-15", "14:30", 28.6139, 77.2090,
                                   "Asia/Kolkata", detail="full")
-        self.assertNotIn("time_sensitivity", result)
+        self.assertEqual(result["time_sensitivity"]["verdict"], "robust")
         self.assertTrue(result["planets"]["Sun"]["is_vargottama"])
 
     def test_sensitivity_tool_fragile_case(self):
@@ -284,11 +284,11 @@ class TestSlice2Honesty(unittest.TestCase):
 class TestSlice3TransitWorkbench(unittest.TestCase):
     """Slice 3: ingress, Sade Sati, and gochara tools."""
 
-    def test_tool_count_12(self):
+    def test_tool_count_13(self):
         import asyncio
         import rishi_ai_mcp
         tools = asyncio.run(rishi_ai_mcp.mcp.list_tools())
-        self.assertEqual(len(tools), 12)
+        self.assertEqual(len(tools), 13)
 
     def test_ingress_tool_shape(self):
         from rishi_ai_mcp import get_transit_ingresses_tool
@@ -331,8 +331,10 @@ class TestAyanamshaVariants(unittest.TestCase):
         import asyncio
         import rishi_ai_mcp
         tools = asyncio.run(rishi_ai_mcp.mcp.list_tools())
-        self.assertEqual(len(tools), 12)
+        self.assertEqual(len(tools), 13)
         for tool in tools:
+            if tool.name == "validate_chart_evidence":
+                continue  # ayanamsha lives inside the evidence packet
             self.assertIn("ayanamsha", tool.inputSchema["properties"], tool.name)
 
     def test_gochara_variant_changes_reference(self):

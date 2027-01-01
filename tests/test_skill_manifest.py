@@ -22,10 +22,10 @@ class TestSkillManifest(unittest.TestCase):
         text = SKILL_MD.read_text(encoding="utf-8")
 
         on_disk = sorted(p.name for p in REFERENCES_DIR.glob("*.md"))
-        self.assertEqual(len(on_disk), 8,
-                         f"expected exactly 8 reference files (7 doctrine + README.md), found {on_disk}")
+        self.assertEqual(len(on_disk), 10,
+                         f"expected exactly 10 reference files (9 doctrine + README.md), found {on_disk}")
         doctrine = [f for f in on_disk if f != "README.md"]
-        self.assertEqual(len(doctrine), 7)
+        self.assertEqual(len(doctrine), 9)
 
         ref_block_m = re.search(r"^## References\b[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         self.assertIsNotNone(ref_block_m, "SKILL.md must carry a '## References' block")
