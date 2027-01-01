@@ -4,7 +4,7 @@ This file is the order of operations. Steps are sequential; a step is skipped on
 
 ## The walk (natal chart)
 
-1. **Lagna.** Sign, nakshatra, degree, time_sensitivity verdict. If verdict is borderline or fragile, ascendant- and house-1-dependent claims are flagged uncertain and birth-time verification is advised in-line (full-reading keep-rule). No later step proceeds without this line.
+1. **Lagna.** Sign, nakshatra, degree, and the cast's `time_sensitivity.verdict` (robust / borderline / fragile). If the verdict is borderline or fragile, ascendant- and house-1-dependent claims are flagged uncertain and birth-time verification is advised in-line (full-reading keep-rule). No later step proceeds without this line. If the cast has no `time_sensitivity` field, call `get_time_sensitivity_tool` with the same birth inputs before any lagna-, house-, varga-, or dasha-date claim.
 2. **Lagna lord.** Sign, house, dignity, `shadbala.percentage`, avastha, combustion, retrograde. The lagna lord's read is the constitutional baseline; every later claim sits on or under it.
 3. **Planets in shadbala order (descending).** For each: sign, house, dignity, degree, `shadbala.percentage`, ishta/kashta, avastha, combust/retrograde, vargottama status, and the varga placements the question uses. Weakest-first is banned; read strength descending so the strong planets frame the themes.
 4. **Yogas.** From the tool's `yogas` array only. Each cited yoga lists forming conditions with met/unmet marks. Yoga delivery is gated by forming-planet strength (bphs-rulebook.md). No hand detection.
@@ -14,6 +14,12 @@ This file is the order of operations. Steps are sequential; a step is skipped on
 8. **Refusal checks.** Run refusal-triggers.md top to bottom before the reading prints. Any trigger fires: refuse or flag in-line per that file. No trigger is conditioned on user mood or patience.
 
 The output blocks then print in contract order: grounding → reading → remedies (gated; absent by default) → grounds appendix → calibration footer → disagreement log → provenance.
+
+## Birth-time sensitivity and ayanamsha gate
+
+- Every claim resting on houses, vargas, or dasha dates carries the same cast's categorical `time_sensitivity.verdict` beside its grounds. On a borderline or fragile verdict, flag those claims uncertain in-line; make no unqualified D9, D10, or finer varga lagna or house claim, and present dasha windows with their sensitivity limit rather than as event-date precision. Do not invent a new per-varga grade beyond the tool's verdict.
+- Quote dasha windows from `dashas.timeline`; when the birth time is unknown, rounded, or the verdict is borderline/fragile, do not convert a window into an event date.
+- Name the ayanamsha (and any named variant) from the cast's `provenance`/`metadata` in the provenance line; never silently mix ayanamshas or present a tropical placement as sidereal.
 
 ## Unknown-time handling
 

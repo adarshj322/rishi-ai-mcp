@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from dashaflow.nakshatra import get_nakshatra  # noqa: E402
 
-from rishi_ai_mcp import validate_chart_evidence  # noqa: E402
+from rishi_ai_mcp import __version__, validate_chart_evidence  # noqa: E402
 
 SIGNS = [
     "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
@@ -196,6 +196,19 @@ class TestConsistencyChecks(unittest.TestCase):
         self.assertFalse(result["valid"])
         self.assertIn("DUPLICATE_PLANET",
                       [i["code"] for i in result["issues"]])
+
+
+class TestReleaseDocs(unittest.TestCase):
+    def test_readme_documents_chart_image_validation(self):
+        text = Path("README.md").read_text(encoding="utf-8")
+        for literal in ("validate_chart_evidence", "chart image",
+                        "image-derived", "1.7.0"):
+            self.assertIn(literal, text)
+
+    def test_version_is_1_7_0_and_plugin_pins_match(self):
+        self.assertEqual(__version__, "1.7.0")
+        self.assertIn("rishi-ai-mcp==1.7.0",
+                      Path("plugin/.mcp.json").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

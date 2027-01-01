@@ -13,7 +13,7 @@ Run:      rishi-ai-mcp            (console entry-point)
   or:     python rishi_ai_mcp.py  (direct)
 """
 
-__version__ = "1.6.3"
+__version__ = "1.7.0"
 __commit__ = "unknown"
 
 import argparse

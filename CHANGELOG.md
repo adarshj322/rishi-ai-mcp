@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2027-01-01
+
+### Added
+- Chart-image evidence ingestion: with a multimodal host, attach a Vedic chart image (full report page or crop) instead of birth details. The host extracts a Chart Evidence Packet; the new stateless `validate_chart_evidence` tool validates, normalizes, and reports capabilities. Complete birth inputs in the image use the existing deterministic cast pipeline; otherwise the reading stays within validated image-evidence capabilities with image-derived provenance (not engine-cast). No image bytes are sent to or stored by the MCP server.
+- Cross-host installer and trust/safety patch prepared as 1.6.3 (no separate 1.6.3 release): `rishi-ai-mcp install --host codex|opencode|all`, sensitive-questions safe-completion reference, and `time_sensitivity` in full-detail chart output.
+
+### Honest limitations
+- Requires a multimodal host model that can read the image; validation is host-ordered (extract, then validate) because MCP tools cannot see chat attachments directly.
+- Image-evidence readings are only as complete as the visible fields: missing degrees/dashas/vargas/strengths are unavailable, never inferred. No user chart images or PII are committed.
+
+## [1.6.3] - 2026-12-19
+
+### Added
+- Cross-host installer: `rishi-ai-mcp install --host codex|opencode|all [--dry-run]` copies the bundled `rishi-reading` skill into the host skill directory and configures a version-pinned `uvx rishi-ai-mcp==1.6.3` local MCP entry with `codex mcp add` / `opencode mcp add`. Codex and OpenCode manual fallbacks remain documented.
+- `skills/rishi-reading/references/sensitive-questions.md`: safe-completion protocol for death, longevity, health, fear-laden dosha/Sade Sati, and crisis questions — R4 hard bans, one plain-sentence limit, chart-grounded thematic answers, professional deferral, and India-first crisis routing; **no opt-in death/longevity prediction mode**.
+- Birth-time sensitivity and ayanamsha gate in `chart-walk-order.md` and `dashas.md`, and `time_sensitivity` now included in `detail="full"` chart output (previously compact only).
+
+### Changed
+- README installer docs updated for current Codex CLI (two-command plugin path still limited to `marketplace` on v0.128.0) and OpenCode v2.6.4 nested MCP config; installer is the preferred Codex/OpenCode path.
+- No workflow claim is made: existing per-domain walk orders in `chart-walk-order.md` remain the single workflow surface.
+
+### Honest limitations
+- Verification remains cut (v1.6.1 verdict unchanged); no eval changes. The installer requires the target host CLI on PATH and has not been live-run against released 1.6.3 yet; default package pin is 1.6.3.
+- Crisis phone resources are date-sensitive; verify locally before relying on them.
+
 ## [1.6.2] - 2026-11-11
 
 ### Added

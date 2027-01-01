@@ -22,7 +22,15 @@ https://github.com/user-attachments/assets/9c183b94-bb54-4af6-867c-fa3daeef2d03
 /plugin install rishi-ai@rishi-ai-mcp
 ```
 
-**Codex** (CLI v0.128.0, verified 2026-11-08)
+**Codex** (CLI v0.128.0, verified 2026-12-19)
+
+One-command installer (after the pinned package is published):
+
+```bash
+uvx rishi-ai-mcp==1.7.0 install --host codex
+```
+
+It copies the bundled `rishi-reading` skill to `~/.codex/skills/rishi-reading` and runs `codex mcp add vedic-astrology -- uvx rishi-ai-mcp==1.7.0`. Manual fallback:
 
 ```bash
 codex plugin marketplace add adarshj322/rishi-ai-mcp
@@ -42,7 +50,7 @@ cp -r "$SRC/SKILL.md" "$SRC/contract.md" "$SRC/references" ~/.codex/skills/rishi
 ```toml
 [mcp_servers.vedic-astrology]
 command = "uvx"
-args = ["rishi-ai-mcp"]
+args = ["rishi-ai-mcp==1.7.0"]
 ```
 
 Verify with `codex mcp list` (shows `vedic-astrology ... enabled`). No verification subagents ship. The equal-cost bar was measured and **not cleared**, so the verification path was cut; the two agent definitions survive only as eval fixtures under `evals/agents/` for reproducing the measurement. The contract is read, not enforced.
@@ -55,7 +63,7 @@ What the plugin ships:
 
 Verified: Claude Code plugin install cached at 1.6.0 with the skill, reminder hook, and `.mcp.json` all present; `claude mcp list` shows `vedic-astrology: connected`.
 
-The plugin doctrine is built around **5 tools by design**: `cast_vedic_chart`, `cast_transit_chart`, `calculate_compatibility_tool`, `check_muhurtha_tool`, `analyze_career_chart`. The pip-installed server exposes all 12 (the remaining 7 are drill-downs — see MCP Tools).
+The plugin doctrine is built around **5 tools by design**: `cast_vedic_chart`, `cast_transit_chart`, `calculate_compatibility_tool`, `check_muhurtha_tool`, `analyze_career_chart`. The pip-installed server exposes all 13 (12 chart/drill-down tools plus `validate_chart_evidence` — see MCP Tools).
 
 ### B. pip — everything else
 
@@ -64,13 +72,20 @@ pip install rishi-ai-mcp
 ```
 
 - Console script: `rishi-ai-mcp`
-- Exposes **all 12 tools** over stdio
+- Installer subcommand: `rishi-ai-mcp install --host codex|opencode|all [--dry-run]` copies the bundled skill and configures the host MCP entry with a version-pinned `uvx`
+- Exposes **all 13 tools** over stdio
 - The doctrine is vendored into the wheel at `<site-packages>/skills/rishi-reading/` (`contract.md` + `references/`). Read it directly, or paste it into your host's system-prompt field; `system_prompt.md` in this repo is a minimap that points at it
 - Lahiri ayanamsha by default; other variants are named, never mixed
 
-### OpenCode (verified 2026-11-08 on v2.2.6)
+### OpenCode (verified 2026-12-19 on v2.6.4)
 
-No plugin bundle ships for OpenCode — a plugin cannot register an MCP server or a skills directory (verified against the plugin API), so there is nothing to `npx install`. The working path is the same two pieces by hand (no clone needed):
+One-command installer (after the pinned package is published):
+
+```bash
+uvx rishi-ai-mcp==1.7.0 install --host opencode
+```
+
+It copies the bundled `rishi-reading` skill to `~/.config/opencode/skills/rishi-reading` and runs `opencode mcp add --global vedic-astrology -- uvx rishi-ai-mcp==1.7.0`. Manual fallback (no clone needed):
 
 ```bash
 pip install rishi-ai-mcp
@@ -79,16 +94,20 @@ mkdir -p ~/.config/opencode/skills/rishi-reading
 cp -r "$SRC/SKILL.md" "$SRC/contract.md" "$SRC/references" ~/.config/opencode/skills/rishi-reading/
 ```
 
-Then add to `~/.config/opencode/opencode.jsonc`, inside the top-level `"mcp"` object (flat keys — a nested `mcp.servers` object is ignored):
+Then add to `~/.config/opencode/opencode.jsonc`. On v2.6.4 the CLI writes the nested shape (use `opencode mcp add --global vedic-astrology -- uvx rishi-ai-mcp==1.7.0` rather than typing it by hand):
 
 ```jsonc
-"vedic-astrology": {
-  "type": "local",
-  "command": ["uvx", "rishi-ai-mcp"]
-},
+"mcp": {
+  "servers": {
+    "vedic-astrology": {
+      "type": "local",
+      "command": ["uvx", "rishi-ai-mcp==1.7.0"]
+    }
+  }
+}
 ```
 
-**Verified:** the session then lists `rishi-reading` in its available skills, and `opencode mcp list --print-logs` reports `vedic-astrology: connected`. No verification binding ships this way — the contract is read; it is not enforced. (The doctrine covers 5 core tools by design; the pip server itself exposes all 12 — see MCP Tools.)
+**Verified:** the session then lists `rishi-reading` in its available skills, and `opencode mcp list --print-logs` reports `vedic-astrology: connected`. No verification binding ships this way — the contract is read; it is not enforced. (The doctrine covers 5 core tools by design; the pip server itself exposes all 13 — see MCP Tools.)
 
 ### Other harnesses — Gemini CLI, VS Code Copilot, Cursor, Roo/Kilo
 
@@ -107,7 +126,13 @@ Communicates over **stdio**. Any MCP client that can spawn a subprocess and spea
 
 ## MCP Tools
 
-The server exposes **all 12 tools** over stdio. The plugin doctrine is built around 5 by design — `cast_vedic_chart`, `cast_transit_chart`, `calculate_compatibility_tool`, `check_muhurtha_tool`, `analyze_career_chart`; the rest are drill-downs documented for the pip path.
+The server exposes **all 13 tools** over stdio. The plugin doctrine is built around 5 by design — `cast_vedic_chart`, `cast_transit_chart`, `calculate_compatibility_tool`, `check_muhurtha_tool`, `analyze_career_chart`; 7 more are drill-downs, and `validate_chart_evidence` gates chart-image input.
+
+### `validate_chart_evidence` — chart image evidence (`image-derived` readings)
+
+Attach a chart image in a multimodal host instead of typing birth details. The host model reads the visible chart into a Chart Evidence Packet (see `skills/rishi-reading/references/chart-image-input.md`); this tool validates and normalizes it — degree/sign and nakshatra/pada consistency, duplicate/contradictory facts, dasha sequence, ayanamsha support, and multi-page identity — and reports which capabilities the image actually supports. No image bytes are sent to or stored by the server.
+
+Two paths: complete birth inputs in the image (`capabilities.birth_cast`) re-cast through the normal deterministic pipeline; otherwise the reading stays image-derived, uses only validated visible fields, and prints image-derived provenance rather than an engine cast. Redacted or missing fields are never invented. Requires a multimodal host (Claude Code / Codex / OpenCode with a vision-capable model); there is no server-side OCR.
 
 ### `cast_vedic_chart`
 
@@ -223,7 +248,7 @@ High-stakes slices — marriage, health, career, remedies, fear content — stil
 ## Architecture
 
 ```
-rishi_ai_mcp.py            MCP server — all 12 tools, stdio, single file
+rishi_ai_mcp.py            MCP server — all 13 tools, stdio, single file
   └── dashaflow (pip)      Calculation engine — Swiss Ephemeris via pyswisseph, Moshier fallback (no .se1 files)
         ├── vedic_calculator   Swiss Ephemeris core
         ├── constants          Zodiac, nakshatras, dignities
