@@ -4,6 +4,7 @@ The validator is pure and stateless: it normalizes a ChartEvidencePacket,
 reports capabilities, and flags fatal/warning issues. It never casts a chart.
 """
 
+import copy
 import sys
 import unittest
 from pathlib import Path
@@ -127,6 +128,74 @@ class TestValidateChartEvidence(unittest.TestCase):
                 self.assertFalse(result["valid"])
                 self.assertTrue(
                     any(i["severity"] == "fatal" for i in result["issues"]))
+
+
+class TestConsistencyChecks(unittest.TestCase):
+    def test_degree_and_sign_inconsistency_is_fatal(self):
+        packet = make_full_packet()
+        packet["planets"]["Sun"]["degree"] = 31.0
+        result = validate_chart_evidence(packet)
+        self.assertFalse(result["valid"])
+        self.assertIn("DEGREE_OUT_OF_RANGE",
+                      [i["code"] for i in result["issues"]])
+
+    def test_nakshatra_pada_mismatch_is_fatal(self):
+        packet = make_full_packet()
+        packet["planets"]["Sun"]["nakshatra"] = "Ashwini"
+        packet["planets"]["Sun"]["pada"] = 1  # Sun is Aries 5.338 -> pada 2
+        result = validate_chart_evidence(packet)
+        self.assertFalse(result["valid"])
+        self.assertIn("NAKSHATRA_MISMATCH",
+                      [i["code"] for i in result["issues"]])
+
+    def test_conflicting_page_occupancy_is_fatal(self):
+        packet = make_full_packet()
+        packet["charts"] = {"d1": {"houses": [
+            {"house": 1, "sign": "Aquarius", "planets": ["Sun"]}]}}
+        result = validate_chart_evidence(packet)
+        self.assertFalse(result["valid"])
+        self.assertIn("CONFLICTING_FACTS",
+                      [i["code"] for i in result["issues"]])
+
+    def test_unsupported_ayanamsha_is_warning_and_disables_birth_cast(self):
+        packet = make_full_packet()
+        packet["birth"] = {"date": "1995-12-17", "time": "11:20:46",
+                            "latitude": 21.1, "longitude": 72.49,
+                            "timezone": "Asia/Kolkata"}
+        packet["ayanamsha"] = {"variant": "kp", "raw_text": "KP",
+                               "status": "read"}
+        result = validate_chart_evidence(packet)
+        self.assertTrue(result["valid"], result["issues"])
+        self.assertIn("AYANAMSHA_UNSUPPORTED",
+                      [i["code"] for i in result["issues"]])
+        self.assertFalse(result["capabilities"]["birth_cast"])
+
+    def test_multipage_identity_warning_and_bad_dasha_disables_capability(self):
+        packet = make_full_packet()
+        packet["images"] = [{"index": 1, "kind": "chart_only"},
+                             {"index": 2, "kind": "supporting_table"}]
+        result = validate_chart_evidence(packet)
+        self.assertIn("IDENTITY_UNVERIFIED",
+                      [i["code"] for i in result["issues"]])
+        packet["images"][0]["chart_id"] = "c1"
+        packet["images"][1]["chart_id"] = "c1"
+        packet["dashas"] = {"vimshottari": [
+            {"level": 1, "lord": "Venus",
+             "start": "1995-12-17", "end": "2015-12-17"},
+            {"level": 1, "lord": "Mars",
+             "start": "2015-12-17", "end": "2022-12-17"}]}
+        result = validate_chart_evidence(packet)
+        self.assertIn("DASHA_SEQUENCE_INVALID",
+                      [i["code"] for i in result["issues"]])
+        self.assertFalse(result["capabilities"]["dashas"]["vimshottari"])
+
+    def test_duplicate_planet_aliases_fatal(self):
+        packet = copy.deepcopy(make_full_packet())
+        packet["planets"]["Su"] = packet["planets"]["Sun"]
+        result = validate_chart_evidence(packet)
+        self.assertFalse(result["valid"])
+        self.assertIn("DUPLICATE_PLANET",
+                      [i["code"] for i in result["issues"]])
 
 
 if __name__ == "__main__":

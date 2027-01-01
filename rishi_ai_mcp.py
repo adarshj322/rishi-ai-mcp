@@ -46,7 +46,9 @@ from dashaflow import (
     get_sade_sati_timeline,
     get_gochara,
 )
+from dashaflow.constants import NAKSHATRAS as _ENGINE_NAKSHATRAS
 from dashaflow.errors import DashaFlowError, InvalidInputError
+from dashaflow.nakshatra import get_nakshatra
 
 
 def _provenance(ayanamsha: str) -> Dict[str, Any]:
@@ -350,6 +352,200 @@ def _evidence_capabilities(normalized: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+_NAKSHATRA_ALIASES = {
+    "purvashadha": "purvaashadha",
+    "uttarashadha": "uttaraashadha",
+    "purvaphalgini": "purvaphalguni",
+    "purvaphulguni": "purvaphalguni",
+    "purvabhadra": "purvabhadrapada",
+    "uttarabhadra": "uttarabhadrapada",
+    "uttaraphal": "uttaraphalguni",
+    "uttaraphalgini": "uttaraphalguni",
+    "pashyami": "pushya",
+    "satabhisa": "shatabhisha",
+    "shatabhisa": "shatabhisha",
+    "mrigasira": "mrigashira",
+    "mrigasirsha": "mrigashira",
+}
+_VIMSHOTTARI_SEQUENCE = [
+    "Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu",
+    "Jupiter", "Saturn", "Mercury",
+]
+
+
+def _compact_name(value) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+
+
+def _canonical_nak_key(value) -> str:
+    compact = _compact_name(value)
+    return _NAKSHATRA_ALIASES.get(compact, compact)
+
+
+def _evidence_consistency_issues(evidence, normalized):
+    issues = []
+    original_planets = evidence.get("planets") if isinstance(evidence, dict) else None
+    if isinstance(original_planets, dict):
+        seen = {}
+        for key in original_planets:
+            canonical = _EVIDENCE_GRAHA_ALIASES.get(str(key).strip().lower(), key)
+            if canonical in seen:
+                issues.append(_evidence_issue(
+                    "fatal", "DUPLICATE_PLANET", f"planets.{canonical}",
+                    f"Duplicate planet entry for {canonical}."))
+            seen[canonical] = key
+
+    planets = normalized.get("planets") if isinstance(normalized.get("planets"), dict) else {}
+    entries = []
+    if isinstance(normalized.get("lagna"), dict):
+        entries.append(("lagna", normalized["lagna"]))
+    entries.extend((name, entry) for name, entry in planets.items()
+                   if name in _EVIDENCE_GRAHAS and isinstance(entry, dict))
+    for label, entry in entries:
+        field = f"lagna" if label == "lagna" else f"planets.{label}"
+        sign = entry.get("sign")
+        sign_idx = None
+        if sign is not None:
+            if sign in _EVIDENCE_SIGNS:
+                sign_idx = _EVIDENCE_SIGNS.index(sign)
+            else:
+                issues.append(_evidence_issue(
+                    "fatal", "INVALID_SIGN", field,
+                    f"{label}: unknown sign {sign!r}."))
+        degree = entry.get("degree")
+        degree_ok = False
+        if degree is not None:
+            if isinstance(degree, bool) or not isinstance(degree, (int, float)):
+                issues.append(_evidence_issue(
+                    "fatal", "DEGREE_INVALID", f"{field}.degree",
+                    f"{label}: degree is not numeric."))
+            elif not (0 <= float(degree) < 30):
+                issues.append(_evidence_issue(
+                    "fatal", "DEGREE_OUT_OF_RANGE", f"{field}.degree",
+                    f"{label}: degree {degree} is outside [0, 30)."))
+            else:
+                degree_ok = True
+        nakshatra = entry.get("nakshatra")
+        if nakshatra and sign_idx is not None and degree_ok:
+            expected = get_nakshatra(sign_idx * 30 + float(degree))
+            supplied = _canonical_nak_key(nakshatra)
+            known = _canonical_nak_key(expected["name"])
+            canonical_keys = {_canonical_nak_key(n["name"])
+                                for n in _ENGINE_NAKSHATRAS}
+            if supplied not in canonical_keys:
+                issues.append(_evidence_issue(
+                    "warning", "NAKSHATRA_UNKNOWN", f"{field}.nakshatra",
+                    f"{label}: unknown nakshatra {nakshatra!r}."))
+            else:
+                pada = entry.get("pada")
+                pada_ok = pada is None or (
+                    isinstance(pada, int) and not isinstance(pada, bool)
+                    and 1 <= pada <= 4)
+                if supplied != known or (pada is not None
+                                         and (not pada_ok or pada != expected["pada"])):
+                    issues.append(_evidence_issue(
+                        "fatal", "NAKSHATRA_MISMATCH", field,
+                        f"{label}: nakshatra/pada does not match sign and degree "
+                        f"(expected {expected['name']} pada {expected['pada']})."))
+
+    charts = normalized.get("charts") if isinstance(normalized.get("charts"), dict) else {}
+    d1 = charts.get("d1") if isinstance(charts.get("d1"), dict) else {}
+    lagna_sign = normalized.get("lagna", {}).get("sign") \
+        if isinstance(normalized.get("lagna"), dict) else None
+    for house_entry in d1.get("houses") or []:
+        if not isinstance(house_entry, dict):
+            continue
+        for raw_name in house_entry.get("planets") or []:
+            canonical = _EVIDENCE_GRAHA_ALIASES.get(str(raw_name).strip().lower())
+            planet = planets.get(canonical) if canonical else None
+            if not isinstance(planet, dict):
+                continue
+            conflict = False
+            entry_sign = house_entry.get("sign")
+            if entry_sign and planet.get("sign") and entry_sign != planet["sign"]:
+                conflict = True
+            elif isinstance(house_entry.get("house"), int) \
+                    and lagna_sign in _EVIDENCE_SIGNS \
+                    and planet.get("sign") in _EVIDENCE_SIGNS:
+                expected_house = ((_EVIDENCE_SIGNS.index(planet["sign"])
+                                   - _EVIDENCE_SIGNS.index(lagna_sign)) % 12) + 1
+                conflict = house_entry["house"] != expected_house
+            if conflict:
+                issues.append(_evidence_issue(
+                    "fatal", "CONFLICTING_FACTS", "charts.d1",
+                    f"{canonical}: chart occupancy conflicts with planetary "
+                    f"position (house {house_entry.get('house')})."))
+
+    ayanamsha = normalized.get("ayanamsha")
+    if isinstance(ayanamsha, dict):
+        variant = ayanamsha.get("variant")
+        if variant:
+            variant_text = str(variant)
+            if variant_text.endswith("?") or "ambiguous" in variant_text.lower():
+                issues.append(_evidence_issue(
+                    "warning", "AYANAMSHA_AMBIGUOUS", "ayanamsha.variant",
+                    "Ayanamsha label is ambiguous; cast path is disabled."))
+            elif _canonical_ayanamsha(variant_text) not in _SUPPORTED_AYANAMSHAS:
+                issues.append(_evidence_issue(
+                    "warning", "AYANAMSHA_UNSUPPORTED", "ayanamsha.variant",
+                    f"Unsupported ayanamsha variant {variant!r}; cast path is "
+                    f"disabled and no silent default is applied."))
+        elif ayanamsha.get("raw_text") and ayanamsha.get("status") == "read":
+            issues.append(_evidence_issue(
+                "warning", "AYANAMSHA_AMBIGUOUS", "ayanamsha.variant",
+                "Ayanamsha was printed but could not be resolved."))
+
+    images = normalized.get("images")
+    if isinstance(images, list) and len(images) > 1:
+        chart_ids = [img.get("chart_id") for img in images
+                     if isinstance(img, dict) and img.get("chart_id")]
+        if len(chart_ids) != len(images) or len(set(chart_ids)) != 1:
+            issues.append(_evidence_issue(
+                "warning", "IDENTITY_UNVERIFIED", "images",
+                "Multiple images do not carry one shared chart_id; "
+                "chart identity is unverified."))
+
+    dashas = normalized.get("dashas") if isinstance(normalized.get("dashas"), dict) else {}
+    periods = dashas.get("vimshottari")
+    if isinstance(periods, list) and periods:
+        level1 = [p for p in periods
+                  if isinstance(p, dict) and p.get("level", 1) == 1]
+        invalid = False
+        previous = None
+        for period in level1:
+            lord = _EVIDENCE_GRAHA_ALIASES.get(
+                str(period.get("lord") or "").strip().lower(),
+                period.get("lord"))
+            try:
+                start = _date.fromisoformat(str(period.get("start"))[:10])
+                end = _date.fromisoformat(str(period.get("end"))[:10])
+            except ValueError:
+                invalid = True
+                break
+            if end <= start:
+                invalid = True
+                break
+            if previous is not None:
+                prev_lord, prev_start = previous
+                if lord in _VIMSHOTTARI_SEQUENCE and prev_lord in _VIMSHOTTARI_SEQUENCE:
+                    expected = _VIMSHOTTARI_SEQUENCE[
+                        (_VIMSHOTTARI_SEQUENCE.index(prev_lord) + 1)
+                        % len(_VIMSHOTTARI_SEQUENCE)]
+                    if lord != expected or start < prev_start:
+                        invalid = True
+                        break
+                elif start < prev_start:
+                    invalid = True
+                    break
+            previous = (lord, start)
+        if invalid:
+            issues.append(_evidence_issue(
+                "warning", "DASHA_SEQUENCE_INVALID", "dashas.vimshottari",
+                "Vimshottari periods are not in valid sequence/order; "
+                "dasha capability is disabled."))
+    return issues
+
+
 _EMPTY_CAPABILITIES = {
     "birth_cast": False,
     "full_planetary_degrees": False,
@@ -473,13 +669,17 @@ def validate_chart_evidence(evidence: Dict[str, Any]) -> Dict[str, Any]:
         issues.append(_evidence_issue(
             "fatal", "NO_CHART_FACTS", "evidence",
             "No chart facts were provided to validate."))
+    issues.extend(_evidence_consistency_issues(evidence, normalized))
+    capabilities = _evidence_capabilities(normalized)
+    if any(issue["code"] == "DASHA_SEQUENCE_INVALID" for issue in issues):
+        capabilities["dashas"]["vimshottari"] = False
     valid = not any(issue["severity"] == "fatal" for issue in issues)
     return {
         "schema_version": "1.0",
         "valid": valid,
         "normalized": normalized,
         "issues": issues,
-        "capabilities": _evidence_capabilities(normalized),
+        "capabilities": capabilities,
     }
 
 
