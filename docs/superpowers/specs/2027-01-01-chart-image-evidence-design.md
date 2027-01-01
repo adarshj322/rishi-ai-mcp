@@ -1,7 +1,7 @@
 # Chart-image evidence ingestion — design
 
-**Date:** 2027-01-01  
-**Status:** proposed; awaiting human approval  
+**Date:** 2027-01-01
+**Status:** proposed; awaiting human approval
 **Feature size:** major feature (proposed release v1.7.0)
 
 ## Intent and why
