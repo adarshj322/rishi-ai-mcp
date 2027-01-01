@@ -33,5 +33,30 @@ class TestChartImageSkill(unittest.TestCase):
             self.assertIn(phrase, text)
 
 
+class TestContractAndAuditAlignment(unittest.TestCase):
+    def test_contract_addendum_rules_present(self):
+        contract = (SKILL_DIR / "contract.md").read_text(
+            encoding="utf-8").lower()
+        for phrase in ("image-derived readings", "validate_chart_evidence",
+                       "not engine casts", "image-derived provenance",
+                       "withhold or flag", "r4 bans"):
+            self.assertIn(phrase, contract)
+
+    def test_audit_and_hook_allow_validator_path(self):
+        audit = (REFS / "audit-checklist.md").read_text(
+            encoding="utf-8").lower()
+        for phrase in ("image-derived", "validator result",
+                       "capabilities respected", "image source",
+                       "no engine/recast claims"):
+            self.assertIn(phrase, audit)
+        reminder = (ROOT / "packaging" / "hooks" / "reminder.txt").read_text(
+            encoding="utf-8")
+        self.assertIn("validate_chart_evidence", reminder)
+        self.assertIn("cast_vedic_chart", reminder)
+        for path in ("AGENTS.md", "system_prompt.md"):
+            text = (ROOT / path).read_text(encoding="utf-8").lower()
+            self.assertIn("validate_chart_evidence", text)
+
+
 if __name__ == "__main__":
     unittest.main()

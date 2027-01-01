@@ -61,6 +61,15 @@ Run top to bottom; each failure points at the artifact that catches it.
 10. **Remedies audit.** If present: only after facts, at most three, matched to afflictions, means-checked, framed once, no outcome, no fear pairing, no purchase language without explicit user ask.
 11. **Fast-path completeness.** A short reading is never a thin reading: it still prints skeleton blocks 1–10 in order.
 
+## Image-derived readings — reviewer checks
+
+Run these in addition to the pass above whenever the chart source is an uploaded image:
+
+- **Validator result present and sane.** `validate_chart_evidence` was called on the packet; fatal issues stop delivery. Each warning is either reflected in flagged/withheld counts or answered in the disagreement log.
+- **Capabilities respected.** No claim uses a field or table the validator reports as unavailable (degrees, nakshatra/pada, dashas, vargas, shadbala, Ashtakavarga, Chalit). Sign-only evidence supports sign-level themes only.
+- **Image source and redactions recorded.** The grounds appendix names the image source type (full report, chart-only, or supporting pages), notes redacted/missing birth fields, and prints extraction uncertainty where fields were uncertain.
+- **No engine/recast claims.** The provenance line carries image-derived provenance (page kinds, ayanamsha if shown, validator/tool and plugin versions, extraction date) and never an engine/version/commit as if this chart were cast. A birth-cast reading from image-supplied inputs says which fields came from the user versus the image.
+
 ## Failure handling
 
 - **PROVENANCE-INCOMPLETE**: withhold delivery; missing element is printed as missing; never reconstructed.

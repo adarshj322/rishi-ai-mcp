@@ -305,6 +305,27 @@ It is not a guarantee of interpretive correctness — it is a guarantee of audit
 
 ---
 
+## Image-derived readings
+
+Uploaded chart images enter through host-vision extraction into one Chart
+Evidence Packet per chart, validated by `validate_chart_evidence` before any
+interpretation. Image-derived facts are **not engine casts**: they may ground
+claims only after validation reports no fatal issues, and R1 grounds then cite
+the normalized evidence field path (for example `evidence.planets.Sun.sign`)
+with the value printed in the grounds appendix. If complete birth inputs are
+present and validate, the deterministic cast remains the calculation
+authority and the image is a readback/cross-check; user-supplied completions
+are revalidated and their provenance must say so. Any required fact absent,
+ambiguous, or conflicting must withhold or flag the affected claim — never
+fill it from intuition or outside lookup. R4 bans and R5 remedy restraint are
+unchanged. Every image-derived reading prints image-derived provenance (image
+source and page kinds, ayanamsha if shown, validator/tool and plugin versions,
+extraction date) and must never claim an engine cast or commit for a chart no
+tool cast. A reading that pretends otherwise, or invents missing chart data,
+is invalid.
+
+---
+
 ## How this contract is checked
 
 Two layers, strongest first. **(1) The deterministic grounding check**, per turn: every claim's `ground_fields` are re-derived from tool output — sign, house, degree, dignity, yoga conditions (each forming-condition named, not just implied), dasha boundaries. Mismatch = flag, and the claim is corrected or withheld before delivery. Cost ≈ zero; coverage ≈ all checkable claims. **(2) Offline measurement, per release**: the equal-cost bar, rishi's calibration set, the overcorrection meter, the disagreement log aggregates, and (when they exist) panel and registry reads — the only layer that can loosen a rule in this file, and the only layer whose failures invalidate a shipped version.

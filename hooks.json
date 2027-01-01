@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'No chart, no reading. Cast cast_vedic_chart first; interpret only what tool math produced.'"
+            "command": "echo 'No chart, no reading. Cast cast_vedic_chart first with complete birth details, or validate uploaded chart-image evidence with validate_chart_evidence before interpreting.'"
           }
         ]
       }
