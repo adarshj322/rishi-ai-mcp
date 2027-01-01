@@ -15,7 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Requires a multimodal host model that can read the image; validation is host-ordered (extract, then validate) because MCP tools cannot see chat attachments directly.
 - Image-evidence readings are only as complete as the visible fields: missing degrees/dashas/vargas/strengths are unavailable, never inferred. No user chart images or PII are committed.
 
-## [1.6.3] - 2026-12-19
+## [1.6.3] — prepared 2026-12-19, rolled into 1.7.0 (not separately released)
+
+The changes below were prepared as 1.6.3 but never published under that version; they shipped as part of 1.7.0. Do not install `rishi-ai-mcp==1.6.3`.
 
 ### Added
 - Cross-host installer: `rishi-ai-mcp install --host codex|opencode|all [--dry-run]` copies the bundled `rishi-reading` skill into the host skill directory and configures a version-pinned `uvx rishi-ai-mcp==1.6.3` local MCP entry with `codex mcp add` / `opencode mcp add`. Codex and OpenCode manual fallbacks remain documented.

@@ -305,10 +305,33 @@ def _evidence_birth_cast_capable(normalized: Dict[str, Any]) -> bool:
     except (ZoneInfoNotFoundError, ValueError):
         return False
     ayanamsha = normalized.get("ayanamsha")
-    if isinstance(ayanamsha, dict) and ayanamsha.get("variant"):
-        if _canonical_ayanamsha(str(ayanamsha["variant"])) not in _SUPPORTED_AYANAMSHAS:
+    if isinstance(ayanamsha, dict):
+        variant = ayanamsha.get("variant")
+        if variant:
+            if _canonical_ayanamsha(str(variant)) not in _SUPPORTED_AYANAMSHAS:
+                return False
+        elif ayanamsha.get("raw_text") or ayanamsha.get("status") == "read":
+            # A label was printed but could not be resolved: never silently
+            # fall through to the default (Lahiri) cast.
             return False
     return True
+
+
+def _is_wellformed_dasha_period(period) -> bool:
+    if not isinstance(period, dict):
+        return False
+    if period.get("level", 1) != 1:
+        return False
+    lord = _EVIDENCE_GRAHA_ALIASES.get(
+        str(period.get("lord") or "").strip().lower(), period.get("lord"))
+    if lord not in _VIMSHOTTARI_SEQUENCE:
+        return False
+    try:
+        start = _date.fromisoformat(str(period.get("start"))[:10])
+        end = _date.fromisoformat(str(period.get("end"))[:10])
+    except ValueError:
+        return False
+    return end > start
 
 
 def _evidence_capabilities(normalized: Dict[str, Any]) -> Dict[str, Any]:
@@ -342,7 +365,10 @@ def _evidence_capabilities(normalized: Dict[str, Any]) -> Dict[str, Any]:
         "full_planetary_degrees": full_degrees,
         "lagna_degree": _has_degree(lagna),
         "nakshatra_pada": nak_ok,
-        "dashas": {"vimshottari": bool(dashas.get("vimshottari"))},
+        "dashas": {"vimshottari": any(
+            _is_wellformed_dasha_period(p)
+            for p in (dashas.get("vimshottari") or [])
+            if isinstance(dashas.get("vimshottari"), list))},
         "varga_charts": chart_names,
         "shadbala": bool(supporting.get("shadbala")),
         "ashtakavarga": bool(supporting.get("ashtakavarga")),
@@ -538,6 +564,8 @@ def _evidence_consistency_issues(evidence, normalized):
                     invalid = True
                     break
             previous = (lord, start)
+        if periods and not any(_is_wellformed_dasha_period(p) for p in periods):
+            invalid = True
         if invalid:
             issues.append(_evidence_issue(
                 "warning", "DASHA_SEQUENCE_INVALID", "dashas.vimshottari",

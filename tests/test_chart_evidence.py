@@ -198,6 +198,51 @@ class TestConsistencyChecks(unittest.TestCase):
                       [i["code"] for i in result["issues"]])
 
 
+class TestFinalReviewFixes(unittest.TestCase):
+    def test_printed_but_unresolved_ayanamsha_disables_birth_cast(self):
+        packet = make_full_packet()
+        packet["birth"] = {"date": "1995-12-17", "time": "11:20:46",
+                            "latitude": 21.1, "longitude": 72.49,
+                            "timezone": "Asia/Kolkata",
+                            "source": {"timezone": "user"}}
+        for ayanamsha in (
+                {"raw_text": "Chitrapaksha (KP?)", "status": "read"},
+                {"variant": "Lahiri?", "raw_text": "Lahiri?", "status": "read"}):
+            with self.subTest(ayanamsha=ayanamsha):
+                packet["ayanamsha"] = ayanamsha
+                result = validate_chart_evidence(packet)
+                self.assertFalse(result["capabilities"]["birth_cast"])
+                self.assertTrue(any(
+                    i["code"].startswith("AYANAMSHA_")
+                    for i in result["issues"]))
+
+    def test_junk_dasha_list_disables_vimshottari_capability(self):
+        packet = make_full_packet()
+        packet["dashas"] = {"vimshottari": ["garbage", 42]}
+        result = validate_chart_evidence(packet)
+        self.assertFalse(result["capabilities"]["dashas"]["vimshottari"])
+        self.assertIn("DASHA_SEQUENCE_INVALID",
+                      [i["code"] for i in result["issues"]])
+
+    def test_sign_house_only_packet_has_reduced_capabilities(self):
+        packet = make_full_packet()
+        for entry in packet["planets"].values():
+            entry.pop("degree", None)
+            entry.pop("nakshatra", None)
+            entry.pop("pada", None)
+        packet["lagna"] = {"sign": "Aquarius"}
+        packet["charts"] = {"d1": {"houses": [
+            {"house": 1, "sign": "Aquarius", "planets": ["Saturn"]},
+        ]}}
+        # Saturn base fixture is Libra, so align sign to avoid a conflict.
+        packet["planets"]["Saturn"]["sign"] = "Aquarius"
+        result = validate_chart_evidence(packet)
+        self.assertTrue(result["valid"], result["issues"])
+        self.assertTrue(result["capabilities"]["sign_house_only"])
+        self.assertFalse(result["capabilities"]["dashas"]["vimshottari"])
+        self.assertEqual(result["capabilities"]["varga_charts"], ["d1"])
+
+
 class TestReleaseDocs(unittest.TestCase):
     def test_readme_documents_chart_image_validation(self):
         text = Path("README.md").read_text(encoding="utf-8")
