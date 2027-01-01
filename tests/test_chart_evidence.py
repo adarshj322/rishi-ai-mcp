@@ -1,0 +1,133 @@
+"""Tests for validate_chart_evidence: host-extracted chart packets.
+
+The validator is pure and stateless: it normalizes a ChartEvidencePacket,
+reports capabilities, and flags fatal/warning issues. It never casts a chart.
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from dashaflow.nakshatra import get_nakshatra  # noqa: E402
+
+from rishi_ai_mcp import validate_chart_evidence  # noqa: E402
+
+SIGNS = [
+    "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+]
+
+# (sign, degree string DD-MM-SS) — nakshatra/pada filled from the engine helper.
+PLANET_BASE = {
+    "Sun": ("Aries", "05-20-17"),
+    "Moon": ("Taurus", "10-00-00"),
+    "Mars": ("Gemini", "15-30-00"),
+    "Mercury": ("Cancer", "20-00-00"),
+    "Jupiter": ("Leo", "01-00-00"),
+    "Venus": ("Virgo", "25-00-00"),
+    "Saturn": ("Libra", "12-15-00"),
+    "Rahu": ("Scorpio", "18-00-00"),
+    "Ketu": ("Taurus", "18-00-00"),
+}
+
+
+def _with_nak(entry):
+    sign, degree_str = entry["sign"], entry["degree"]
+    if isinstance(degree_str, str):
+        d, m, s = (float(x) for x in degree_str.split("-"))
+        deg = d + m / 60 + s / 3600
+    else:
+        deg = float(degree_str)
+    nak = get_nakshatra(SIGNS.index(sign) * 30 + deg)
+    entry["nakshatra"] = nak["name"]
+    entry["pada"] = nak["pada"]
+    return entry
+
+
+def make_full_packet():
+    planets = {}
+    for name, (sign, degree) in PLANET_BASE.items():
+        planets[name] = _with_nak(
+            {"sign": sign, "degree": degree, "status": "read"})
+    return {
+        "schema_version": "1.0",
+        "images": [{"index": 1, "kind": "full_report", "chart_id": "c1"}],
+        "ayanamsha": {"variant": "lahiri", "raw_text": "Lahiri",
+                      "status": "read"},
+        "lagna": _with_nak(
+            {"sign": "Aquarius", "degree": "05-20-17", "status": "read"}),
+        "planets": planets,
+    }
+
+
+class TestValidateChartEvidence(unittest.TestCase):
+    def test_valid_full_packet_returns_normalized_and_capabilities(self):
+        result = validate_chart_evidence(make_full_packet())
+        self.assertTrue(result["valid"], result["issues"])
+        self.assertEqual(result["issues"], [])
+        self.assertAlmostEqual(
+            result["normalized"]["lagna"]["degree"], 5.338056, places=5)
+        self.assertFalse(result["capabilities"]["birth_cast"])
+        self.assertTrue(result["capabilities"]["full_planetary_degrees"])
+        self.assertTrue(result["capabilities"]["lagna_degree"])
+        self.assertTrue(result["capabilities"]["nakshatra_pada"])
+
+    def test_birth_cast_requires_complete_fields_and_preserves_user_source(self):
+        packet = make_full_packet()
+        packet["birth"] = {
+            "date": "1995-12-17", "time": "11:20:46",
+            "latitude": 21.1, "longitude": 72.49,
+            "timezone": "Asia/Kolkata", "source": {"timezone": "user"},
+        }
+        result = validate_chart_evidence(packet)
+        self.assertTrue(result["capabilities"]["birth_cast"])
+        self.assertEqual(
+            result["normalized"]["birth"]["source"]["timezone"], "user")
+        packet["birth"]["timezone"] = None
+        self.assertFalse(
+            validate_chart_evidence(packet)["capabilities"]["birth_cast"])
+
+    def test_no_chart_facts_is_fatal_but_no_lagna_packet_is_valid(self):
+        result = validate_chart_evidence({"schema_version": "1.0"})
+        self.assertFalse(result["valid"])
+        self.assertTrue(any(i["severity"] == "fatal" for i in result["issues"]))
+        packet = make_full_packet()
+        packet.pop("lagna")
+        result = validate_chart_evidence(packet)
+        self.assertTrue(result["valid"], result["issues"])
+        self.assertFalse(result["capabilities"]["lagna_degree"])
+        self.assertTrue(result["capabilities"]["full_planetary_degrees"])
+
+    def test_planet_abbreviations_and_degree_strings_normalize(self):
+        packet = make_full_packet()
+        packet["planets"] = {
+            "Su": packet["planets"]["Sun"],
+            "Mo": packet["planets"]["Moon"],
+            "Ma": packet["planets"]["Mars"],
+            "Me": packet["planets"]["Mercury"],
+            "Ju": packet["planets"]["Jupiter"],
+            "Ve": packet["planets"]["Venus"],
+            "Sa": packet["planets"]["Saturn"],
+            "Ra": packet["planets"]["Rahu"],
+            "Ke": packet["planets"]["Ketu"],
+        }
+        result = validate_chart_evidence(packet)
+        self.assertTrue(result["valid"], result["issues"])
+        self.assertIn("Sun", result["normalized"]["planets"])
+        self.assertAlmostEqual(
+            result["normalized"]["planets"]["Sun"]["degree"],
+            5.338056, places=5)
+
+    def test_invalid_schema_returns_fatal_issue_without_exception(self):
+        for bad in (None, "not-a-dict", 42, {"schema_version": "9.9"}):
+            with self.subTest(bad=bad):
+                result = validate_chart_evidence(bad)
+                self.assertFalse(result["valid"])
+                self.assertTrue(
+                    any(i["severity"] == "fatal" for i in result["issues"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
