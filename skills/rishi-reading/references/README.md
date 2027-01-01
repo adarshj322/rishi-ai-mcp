@@ -12,6 +12,8 @@ Authority order, binding on this whole tree: **the ephemeris is the only calcula
 | `chart-walk-order.md` | Canonical reading order (lagna → dashas → refusal checks); unknown-time handling; per-domain tool-order locked flows; election (muhurtha) bans | Start of every reading; re-check at each new domain question |
 | `remedies.md` | R5 spelled out: the three-part gate, match not spray, sattvic-first ordering, "no remedy needed," the three-step answer format, banned pairings | When the user asks for remedies, or the gate passes |
 | `refusal-triggers.md` | The five checkable-error refusal triggers with exact detection tests; the chart-absent refusal rule; adjacent hard limits by reference | Before the reading prints; whenever a boundary case appears |
+| `sensitive-questions.md` | Safe-completion protocol for death, longevity, health, fear, crisis, and fear-framed dosha questions: R4 hard bans, one-sentence limits, thematic chart answers, localized crisis routing | When any death, longevity, health, fear, or crisis cue appears |
+| `chart-image-input.md` | Uploaded chart-image intake: Chart Evidence Packet extraction, `validate_chart_evidence` routing (birth-cast vs image-evidence), readback, capability gates, image-derived provenance | When the user attaches or references a chart image |
 | `audit-checklist.md` | The three artifacts (grounds appendix, calibration footer, disagreement log); provenance line spec and PROVENANCE-INCOMPLETE rule; the reviewer's pass | Before delivery; before any sign-off |
 
 ## Reading order suggestion
